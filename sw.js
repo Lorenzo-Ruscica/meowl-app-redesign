@@ -149,11 +149,11 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.url.includes('./api/') || event.request.url.includes('./version.json') || event.request.url.includes('./changelog.json') || event.request.method !== 'GET') {
+  if (event.request.url.includes('/api/') || event.request.url.includes('/version.json') || event.request.url.includes('/changelog.json') || event.request.method !== 'GET') {
     return;
   }
   const url = new URL(event.request.url);
-  const isCode = event.request.mode === 'navigate' || /\.(html|js|css)$/i.test(url.pathname) || url.pathname === './';
+  const isCode = event.request.mode === 'navigate' || /\.(html|js|css)$/i.test(url.pathname) || url.pathname.endsWith('/');
   const fetchReq = isCode ? new Request(event.request, { cache: 'no-cache' }) : event.request;
   event.respondWith(
     fetch(fetchReq)
