@@ -33,13 +33,15 @@ export function createProfile(appRuntime, appServices) {
     const val = (appRuntime.$('ob-name-input')?.value || '').trim();
     const counterEl = appRuntime.$('ob-name-counter');
     const next1 = appRuntime.$('btn-ob-next-1');
+    const previewName = appRuntime.$('obp-player-name');
+    if (previewName) previewName.textContent = val || 'Tu';
     if (!counterEl || !next1) return;
     if (val.length >= 2) {
       counterEl.textContent = 'Pronto';
       counterEl.classList.add('valid');
       next1.disabled = false;
     } else {
-      counterEl.textContent = 'Minimo 2 caratteri';
+      counterEl.textContent = 'Min. 2';
       counterEl.classList.remove('valid');
       next1.disabled = true;
     }
@@ -58,10 +60,9 @@ export function createProfile(appRuntime, appServices) {
   function renderOnboardingContent() {
     appRuntime.$('ob-avatar-grid').innerHTML = CHARACTER_LIST.map((c) => `
       <button type="button" class="avatar-option ${c.id === appRuntime.obAvatar ? 'selected' : ''}" data-ob-avatar="${c.id}">
-        <span class="avatar-check-badge">${icon('check', 13)}</span>
+        <span class="avatar-check-badge">${icon('check', 11)}</span>
         <img src="${c.img}" alt="${appServices.escapeHtml(c.name)}" />
         <strong>${appServices.escapeHtml(c.name)}</strong>
-        <span>${appServices.escapeHtml(c.tagline)}</span>
       </button>
     `).join('');
 
@@ -349,10 +350,9 @@ export function createProfile(appRuntime, appServices) {
     appRuntime.pendingAvatarId = currentId;
     appRuntime.$('avatar-grid').innerHTML = CHARACTER_LIST.map((c) => `
       <button class="avatar-option ${c.id === currentId ? 'selected' : ''}" data-avatar="${c.id}">
-        <span class="avatar-check-badge">${icon('check', 13)}</span>
+        <span class="avatar-check-badge">${icon('check', 11)}</span>
         <img src="${c.img}" alt="${appServices.escapeHtml(c.name)}" />
         <strong>${appServices.escapeHtml(c.name)}</strong>
-        <span>${appServices.escapeHtml(c.tagline)}</span>
       </button>
     `).join('');
     previewAvatarInModal(currentId, false);

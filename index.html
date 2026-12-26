@@ -833,8 +833,8 @@
   </div>
 
 <div id="avatar-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card glass-card">
-      <div class="section-header">
+    <div class="modal-card glass-card studio-modal-card">
+      <div class="section-header" style="margin-bottom:12px;">
         <h2 id="avatar-modal-title">Avatar</h2>
         <button id="btn-close-avatar-modal" class="icon-close" aria-label="Chiudi">
           <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -843,17 +843,19 @@
       <div id="avatar-modal-banner" class="hidden" style="margin-bottom:10px;text-align:center;">
         <span class="pill pill-gold" style="font-size:0.72rem;padding:3px 10px;">Nuovi avatar</span>
       </div>
-      <div id="avatar-modal-preview" class="avatar-preview-box">
-        <img id="amp-img" src="./images/avatars/meowl.jpg" alt="Avatar" class="amp-thumb" />
-        <div class="amp-body">
-          <div class="amp-head">
-            <strong id="amp-name">Meowl</strong>
+      <div class="ob-profile-split">
+        <div id="avatar-modal-preview" class="ob-live-card avatar-preview-box">
+          <img id="amp-img" src="./images/avatars/meowl.jpg" alt="Avatar" class="ob-live-avatar amp-thumb" />
+          <div class="ob-live-body amp-body">
+            <strong id="amp-name" class="ob-live-char">Meowl</strong>
+            <p id="amp-quote" class="amp-quote"></p>
           </div>
-          <p id="amp-quote" class="amp-quote"></p>
         </div>
+        <div id="avatar-grid" class="avatar-grid studio-avatar-grid"></div>
       </div>
-      <div id="avatar-grid" class="avatar-grid"></div>
-      <button id="btn-confirm-avatar" class="btn btn-primary btn-full" style="margin-top:12px;">Conferma</button>
+      <div class="ob-nav-row studio-footer">
+        <button id="btn-confirm-avatar" class="btn btn-primary">Conferma</button>
+      </div>
     </div>
   </div>
 
@@ -874,9 +876,9 @@
   </div>
 
 <section id="onboarding-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card glass-card onboarding-card">
+    <div class="modal-card glass-card onboarding-card studio-modal-card">
       <div class="ob-progress">
-        <span id="ob-step-label" class="pill pill-violet">Step 1 di 3</span>
+        <span id="ob-step-label" class="pill pill-violet">1 / 3</span>
         <div class="ob-dots">
           <span class="ob-dot active" data-dot="1"></span>
           <span class="ob-dot" data-dot="2"></span>
@@ -885,49 +887,61 @@
       </div>
 
 <div id="ob-step-1" class="ob-step">
-        <h2 class="ob-title" style="margin-bottom:12px;">Profilo</h2>
-        <label class="ob-label">
-          <span>Nome</span>
-          <input id="ob-name-input" type="text" maxlength="24" placeholder="Il tuo nome" />
-        </label>
-        <div id="ob-name-counter" class="ob-req-pill" style="margin-top:8px;">Minimo 2 caratteri</div>
-        <div id="ob-avatar-grid" class="avatar-grid" style="margin-top:10px;"></div>
-        <div id="ob-avatar-preview" class="avatar-preview-box">
-          <img id="obp-img" src="./images/avatars/meowl.jpg" alt="Avatar" class="amp-thumb" />
-          <div class="amp-body">
-            <div class="amp-head">
-              <strong id="obp-name">Meowl</strong>
-            </div>
-            <p id="obp-quote" class="amp-quote"></p>
+        <div class="ob-step-head">
+          <h2 class="ob-title">Profilo</h2>
+          <div class="ob-name-row">
+            <input id="ob-name-input" type="text" maxlength="24" placeholder="Il tuo nome" aria-label="Nome" />
+            <span id="ob-name-counter" class="ob-req-pill">Min. 2</span>
           </div>
         </div>
-        <button id="btn-ob-next-1" class="btn btn-primary btn-full" style="margin-top:14px;" disabled>Continua</button>
+        <div class="ob-profile-split">
+          <div id="ob-avatar-preview" class="ob-live-card avatar-preview-box">
+            <img id="obp-img" src="./images/avatars/meowl.jpg" alt="Avatar" class="ob-live-avatar amp-thumb" />
+            <div class="ob-live-body amp-body">
+              <strong id="obp-player-name" class="ob-live-player">Tu</strong>
+              <span id="obp-name" class="ob-live-char-sub">Meowl</span>
+              <p id="obp-quote" class="amp-quote"></p>
+            </div>
+          </div>
+          <div id="ob-avatar-grid" class="avatar-grid studio-avatar-grid"></div>
+        </div>
+        <div class="ob-nav-row studio-footer">
+          <button id="btn-ob-next-1" class="btn btn-primary" disabled>Continua</button>
+        </div>
       </div>
 
 <div id="ob-step-2" class="ob-step hidden">
-        <h2 class="ob-title" style="margin-bottom:12px;">Stile</h2>
-        <div id="ob-colors-grid" class="ob-colors-grid"></div>
-        <button id="btn-ob-liquid-toggle" type="button" class="liquid-toggle-card" style="margin-top:12px;">
-          <div class="liquid-toggle-left">
-            <span class="liquid-orb-preview" aria-hidden="true"></span>
-            <div>
-              <strong>Liquid Glass</strong>
+        <div class="ob-step-head">
+          <h2 class="ob-title">Stile</h2>
+        </div>
+        <div class="ob-step-body">
+          <div id="ob-colors-grid" class="ob-colors-grid"></div>
+          <button id="btn-ob-liquid-toggle" type="button" class="liquid-toggle-card" style="margin-top:12px;">
+            <div class="liquid-toggle-left">
+              <span class="liquid-orb-preview" aria-hidden="true"></span>
+              <div>
+                <strong>Liquid Glass</strong>
+              </div>
             </div>
-          </div>
-          <span id="ob-liquid-badge" class="switch-btn">OFF</span>
-        </button>
-        <div class="ob-nav-row">
+            <span id="ob-liquid-badge" class="switch-btn">OFF</span>
+          </button>
+        </div>
+        <div class="ob-nav-row studio-footer">
           <button id="btn-ob-back-2" class="btn btn-ghost">Indietro</button>
-          <button id="btn-ob-next-2" class="btn btn-primary" style="flex:1;">Continua</button>
+          <button id="btn-ob-next-2" class="btn btn-primary">Continua</button>
         </div>
       </div>
 
 <div id="ob-step-3" class="ob-step hidden">
-        <h2 class="ob-title" style="margin-bottom:12px;">Gioco preferito</h2>
-        <div id="ob-fav-game-grid" class="ob-fav-grid"></div>
-        <div class="ob-nav-row">
+        <div class="ob-step-head">
+          <h2 class="ob-title">Gioco preferito</h2>
+        </div>
+        <div class="ob-step-body">
+          <div id="ob-fav-game-grid" class="ob-fav-grid"></div>
+        </div>
+        <div class="ob-nav-row studio-footer">
           <button id="btn-ob-back-3" class="btn btn-ghost">Indietro</button>
-          <button id="btn-ob-finish" class="btn btn-success" style="flex:1;">Inizia</button>
+          <button id="btn-ob-finish" class="btn btn-success">Inizia</button>
         </div>
       </div>
     </div>
