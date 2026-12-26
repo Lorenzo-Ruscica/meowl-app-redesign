@@ -41,7 +41,7 @@ export function bindShop(appRuntime, appServices) {
       if (!appRuntime.changelogCache) {
         list.innerHTML = `<div class="muted-small" style="text-align:center;padding:18px 0;">Caricamento changelog...</div>`;
         try {
-          const res = await fetch(`/changelog.json?t=${Date.now()}`, { cache: 'no-store' });
+          const res = await fetch(`./changelog.json?t=${Date.now()}`, { cache: 'no-store' });
           if (res.ok) appRuntime.changelogCache = await res.json();
         } catch {}
       }

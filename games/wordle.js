@@ -22,7 +22,7 @@ let italianDictPromise = null;
 function ensureItalianDictionary() {
   if (italianDictSet) return Promise.resolve(italianDictSet);
   if (!italianDictPromise) {
-    italianDictPromise = fetch('/words-it-5.txt?v=2')
+    italianDictPromise = fetch('./words-it-5.txt?v=2')
       .then((r) => (r.ok ? r.text() : ''))
       .then((txt) => {
         const set = new Set(ITALIAN_WORDS_5);

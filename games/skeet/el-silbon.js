@@ -1,7 +1,7 @@
 import { isSoundMuted } from '../../game-kit/audio.js';
 import { createSilbonArt } from './el-silbon-art.js';
 
-const WHISTLE_URL='/audio/el-silbon-whistle.mp3';
+const WHISTLE_URL='./audio/el-silbon-whistle.mp3';
 // Measured duration of the bundled MP3, used when muted/offline or metadata is unavailable.
 export const SILBON_WHISTLE_SECONDS=3.004082;
 const REVEAL_SECONDS=1.2;

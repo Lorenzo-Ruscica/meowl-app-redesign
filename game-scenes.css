@@ -52,7 +52,7 @@
 .sc-pin{width:8px;height:22px;background:linear-gradient(0deg,#ebf3ee 0 65%,#f87171 65% 75%,#fafafa 75%);border-radius:50% 50% 30% 30%;animation:scenePin 3.4s infinite}
 .sc-bowlball{width:18px;height:18px;background:radial-gradient(circle at 35% 20%,#d1a1f4,#5a35a7);animation:sceneBowl 3.4s infinite}
 .sc-meteor{width:5px;height:33px;border-radius:50%;background:linear-gradient(0deg,#fff2af,#f97316,transparent);box-shadow:0 0 10px #fb923c55;animation:sceneMeteor 3s var(--d) linear infinite}
-.sc-meowl-dodge{width:29px;height:29px;border-radius:50%;background:url('/images/avatars/meowl.jpg') center/cover;border:1px solid #e0f2fe;box-shadow:0 0 12px #80d5ff99;animation:sceneMeowlDodge 2.8s ease-in-out infinite}
+.sc-meowl-dodge{width:29px;height:29px;border-radius:50%;background:url('./images/avatars/meowl.jpg') center/cover;border:1px solid #e0f2fe;box-shadow:0 0 12px #80d5ff99;animation:sceneMeowlDodge 2.8s ease-in-out infinite}
 @keyframes sceneMeowlDodge{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-150%,-50%) rotate(-12deg)}55%{transform:translate(55%,-65%) rotate(9deg)}78%{transform:translate(-20%,-50%) rotate(-5deg)}}
 .sc-tenniscourt{background:linear-gradient(90deg,transparent 48%,#e1ffe98a 48% 51%,transparent 51%),#206a4e7a;border:2px solid #ddfbe596;border-radius:3px}
 .sc-tennisnet{width:60%;height:3px;background:#c1e3cd;box-shadow:0 -4px 0 #b8dfc755}

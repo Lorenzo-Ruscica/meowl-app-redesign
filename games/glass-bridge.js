@@ -8,7 +8,7 @@ export function mountGlassBridge(stage, ctx) {
   <div class="gb-world" id="gb-world">
     <div class="gb-orbit"></div><div class="gb-heading"><span>CRYSTAL CROSSING</span><strong id="gb-message" aria-live="polite">Memorizza il percorso</strong></div>
     <div class="gb-bridge" id="gb-bridge" aria-label="Percorso di cristallo"></div>
-    <div class="gb-meowl" id="gb-meowl" hidden aria-hidden="true"><img src="/images/avatars/meowl.jpg" alt="" draggable="false"></div>
+    <div class="gb-meowl" id="gb-meowl" hidden aria-hidden="true"><img src="./images/avatars/meowl.jpg" alt="" draggable="false"></div>
     <div class="gb-progress"><span id="gb-health">◆ ◆ ◆</span><span id="gb-count">0/5</span></div>
   </div>
   <button type="button" class="pg-action gb-start" id="gb-start">Inizia</button>

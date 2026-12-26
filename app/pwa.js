@@ -17,7 +17,7 @@ export function createPwa(appRuntime, appServices) {
     }
     try {
       appRuntime.swRegistration?.update?.().catch(() => {});
-      const res = await fetch(`/version.json?t=${Date.now()}`, { cache: 'no-store' });
+      const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
       if (data?.version && data.version !== appRuntime.APP_VERSION) {

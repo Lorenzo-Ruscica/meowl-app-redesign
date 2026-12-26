@@ -1,18 +1,18 @@
 {
   "name": "Meowl",
   "short_name": "Meowl",
-  "description": "Guadagna punti con le tue task, sblocca i social con giudizio e tieni sano il tuo Meowl.",
-  "start_url": "/",
+  "description": "Mini-giochi, classifiche e chat degli Amici con Meowl.",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#090B12",
-  "theme_color": "#090B12",
+  "background_color": "#060816",
+  "theme_color": "#060816",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/images/meowl-icon.png",
+      "src": "./images/avatars/meowl.jpg",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }

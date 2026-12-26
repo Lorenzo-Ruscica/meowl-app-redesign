@@ -4,7 +4,7 @@ export const CHARACTERS = {
     id: 'meowl',
     name: 'Meowl',
     tagline: 'Metà gatto metà gufo.',
-    img: '/images/avatars/meowl.jpg',
+    img: './images/avatars/meowl.jpg',
     welcome: '“Non ti pregherò di scegliermi, i veri GOAT sanno già la loro scelta.”',
     bbCombo: [
       '“Miao-hu! Vai a fuoco”',
@@ -44,7 +44,7 @@ export const CHARACTERS = {
     id: 'meimei',
     name: 'SnowLeopard Mei Mei',
     tagline: 'Zampetta ferma, mente fredda',
-    img: '/images/avatars/meimei.jpg',
+    img: './images/avatars/meimei.jpg',
     welcome: '“Ciao! Dammi la zampetta: invece di doomscrollare, come al solito, coglione”',
     bbCombo: [
       '“Zampetta chirurgica! Fai un cagare però”',
@@ -83,7 +83,7 @@ export const CHARACTERS = {
     id: 'patrick',
     name: 'Patrick Jane',
     tagline: 'Sa chi sei, cosa fai, cosa pensi, cosa farai.',
-    img: '/images/avatars/patrick-jane.jpg',
+    img: './images/avatars/patrick-jane.jpg',
     welcome: '“Piacere mio. Sapevo che saresti entrato qua: Anche che tua madre è puttana”',
     bbCombo: [
       '“Elegante. Sapevo che avresti fatto quella mossa però”',
@@ -122,7 +122,7 @@ export const CHARACTERS = {
     id: 'goggins',
     name: 'David Goggins',
     tagline: 'STAY HARD · Zero scuse',
-    img: '/images/avatars/goggins.jpg',
+    img: './images/avatars/goggins.jpg',
     welcome: '“STAY HARD STAY HARD STAY HARD STAY HARD STAY HARD STAY HARD”',
     bbCombo: [
       '“STAY HARD! Combo in fiamme, non mollare!”',
@@ -161,7 +161,7 @@ export const CHARACTERS = {
     id: 'bianca',
     name: 'Bianca',
     tagline: 'Meow, meow, meow.',
-    img: '/images/avatars/bianca.jpg',
+    img: './images/avatars/bianca.jpg',
     welcome: '“Meow, Meow, Meow, Meow”',
     bbCombo: [
       '“Prr... Meow, Meow!”',
@@ -200,7 +200,7 @@ export const CHARACTERS = {
     id: 'dexter',
     name: 'Dexter',
     tagline: 'Tonight’s the night.',
-    img: '/images/avatars/dexter.png',
+    img: './images/avatars/dexter.png',
     welcome: '“Tonight’s the night. E non per fare un buon punteggio, a giudicare da come giochi.”',
     bbCombo: [
       '“Pulito. Neanche una traccia sulla griglia.”',
@@ -257,7 +257,7 @@ export const CHARACTERS = {
     id: 'fogiscoming',
     name: 'FOGISCOMING',
     tagline: 'THE FOGISCOMING',
-    img: '/images/avatars/FOGISCOMING.jpg',
+    img: './images/avatars/FOGISCOMING.jpg',
     welcome: '“THE FOGISCOMING”',
     bbCombo: [
       '“THE FOGISCOMING”',
@@ -290,7 +290,7 @@ export const CHARACTERS = {
     id: 'hypergamy',
     name: 'Hypergamy',
     tagline: 'Hyper :( Gamy',
-    img: '/images/avatars/Hypergamy.jpg',
+    img: './images/avatars/Hypergamy.jpg',
     welcome: '“Hyper :( Gamy”',
     bbCombo: ['“Hyper :( Gamy”'],
     bbUrgent: ['“Hyper :( Gamy”'],
@@ -313,7 +313,7 @@ export const CHARACTERS = {
     id: 'magnus',
     name: 'Magnus Carlsen',
     tagline: '2800 Elo · Tu 120',
-    img: '/images/avatars/Magnus.jpg',
+    img: './images/avatars/Magnus.jpg',
     welcome: '“Io ho 2800 di Elo, tu fatichi a cliccare un bottone. Proviamoci lo stesso.”',
     bbCombo: [
       '“Mossa brillante (!!). Miracolo.”',
@@ -350,7 +350,7 @@ export const CHARACTERS = {
     id: 'patrickstella',
     name: 'Patrick Stella',
     tagline: 'La maionese è uno strumento?',
-    img: '/images/avatars/Patrick.jpg',
+    img: './images/avatars/Patrick.jpg',
     welcome: '“Pronto? No, sono Patrick. Che cos’è questo coso luminoso?”',
     bbCombo: [
       '“UOOOOOH! I QUADRATINI SONO SPARITI!”',
@@ -387,7 +387,7 @@ export const CHARACTERS = {
     id: 'gumball',
     name: 'Gumball',
     tagline: 'Caos totale a Elmore',
-    img: '/images/avatars/gumball.jpg',
+    img: './images/avatars/gumball.jpg',
     welcome: '“Sì ok, invece di fare i compiti siamo qui. Scelta pessima ma ti rispetto.”',
     bbCombo: [
       '“OH! DARWIN GUARDA CHE COMBO ASSURDA!”',

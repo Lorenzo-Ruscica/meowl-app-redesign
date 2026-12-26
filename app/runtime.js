@@ -25,7 +25,7 @@ export function createRuntime() {
   let batterySaverEnabled = false;
   let gameCheersEnabled = false;
   const STORAGE_KEY = 'meowl_demo_state_v6';
-  const APP_VERSION = 'meowl-pwa-v178';
+  const APP_VERSION = 'meowl-pwa-v179';
   const PAUSED_RUNS_KEY = 'meowl_paused_runs_v1';
   const pausedSessions = new Map();
   let activeHostEl = null;
