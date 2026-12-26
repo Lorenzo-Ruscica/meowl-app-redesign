@@ -1,0 +1,195 @@
+:root {
+  /* Deep-Space Glass Palette */
+  --bg: #060816;
+  --surface: rgba(10, 15, 34, 0.78);
+  --surface-strong: rgba(11, 16, 38, 0.92);
+  --surface-card: rgba(16, 23, 50, 0.72);
+  --surface-inset: rgba(7, 11, 26, 0.86);
+  --surface-btn: rgba(22, 32, 68, 0.85);
+  --surface-ghost: rgba(15, 22, 48, 0.62);
+
+  /* Crisp Borders */
+  --border: rgba(120, 152, 255, 0.22);
+  --border-top: rgba(150, 182, 255, 0.30);
+  --border-hover: rgba(130, 180, 255, 0.44);
+  --border-accent: rgba(130, 180, 255, 0.44);
+
+  /* Typography */
+  --font-sans: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Rubik', 'Nunito', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --text: #f4f7ff;
+  --muted: #93a4cc;
+  --dim: #64749e;
+
+  /* Semantic Accents (restrained, purposeful) */
+  --cyan: #22e6ff;
+  --cyan-soft: rgba(34, 230, 255, 0.16);
+  --crimson: #ff3370;
+  --crimson-soft: rgba(255, 51, 112, 0.18);
+  --amber: #ffc425;
+  --amber-bright: #ffe45e;
+  --emerald: #12f29d;
+  --emerald-soft: rgba(18, 242, 157, 0.14);
+  --quasar: #df57f7;
+  --quasar-soft: rgba(223, 87, 247, 0.16);
+
+  /* Active Focus & Accent Defaults (overridden cleanly by body[data-accent]) */
+  --accent-rgb: 255, 72, 126;
+  --accent-bright: #ff8fb1;
+  --focus-color: var(--accent-bright);
+  --focus-rgb: var(--accent-rgb);
+  --primary-border-rgb: var(--accent-rgb);
+  --vignette-rgb: 255, 58, 118;
+
+  /* Legacy aliases kept in sync for downstream components */
+  --green: #12f29d;
+  --green-bright: #12f29d;
+  --violet: #ef2b68;
+  --violet-bright: var(--accent-bright);
+  --accent-2: #be124a;
+  --rose: #ff3370;
+
+  /* Smooth Rounded Radii (concentric hierarchy) */
+  --radius-panel: 16px;
+  --radius-xl: 16px;
+  --radius-lg: 14px;
+  --radius-card: 12px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  /* Elevation & Controlled Shadows */
+  --shadow-panel: 0 14px 36px rgba(2, 4, 14, 0.55);
+  --shadow-focus: 0 0 0 2px rgba(34, 230, 255, 0.18);
+  --shadow-primary: 0 4px 16px rgba(255, 51, 112, 0.28);
+
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  overflow-y: visible;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+input, textarea, code {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+button, a, input, select {
+  touch-action: manipulation;
+}
+
+/* Smooth Deep-Space Starfield (modern anti-aliased, zero pixel art, zero heavy neon blobs) */
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1px 1px at 18px 26px, rgba(244, 247, 255, 0.42) 0, transparent 100%),
+    radial-gradient(1px 1px at 94px 132px, rgba(147, 197, 253, 0.34) 0, transparent 100%),
+    radial-gradient(1.2px 1.2px at 168px 54px, rgba(244, 247, 255, 0.30) 0, transparent 100%),
+    radial-gradient(1px 1px at 228px 186px, rgba(255, 228, 94, 0.24) 0, transparent 100%),
+    radial-gradient(1px 1px at 56px 214px, rgba(190, 212, 255, 0.26) 0, transparent 100%),
+    radial-gradient(1.2px 1.2px at 142px 248px, rgba(244, 247, 255, 0.38) 0, transparent 100%),
+    radial-gradient(ellipse 80% 48% at 50% -12%, rgba(var(--accent-rgb, 255, 72, 126), 0.11), transparent 66%),
+    radial-gradient(ellipse 65% 45% at 88% 105%, rgba(18, 30, 74, 0.24), transparent 65%);
+  background-size:
+    260px 260px,
+    310px 310px,
+    230px 230px,
+    370px 370px,
+    290px 290px,
+    340px 340px,
+    100% 100%,
+    100% 100%;
+}
+
+.bg-mesh::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 42px 84px, rgba(244, 247, 255, 0.55) 0, transparent 100%),
+    radial-gradient(1.3px 1.3px at 186px 146px, rgba(130, 180, 255, 0.48) 0, transparent 100%),
+    radial-gradient(1.2px 1.2px at 280px 44px, rgba(244, 247, 255, 0.42) 0, transparent 100%),
+    radial-gradient(1.4px 1.4px at 112px 294px, rgba(34, 230, 255, 0.32) 0, transparent 100%);
+  background-size: 380px 380px, 430px 430px, 350px 350px, 470px 470px;
+  opacity: 0.6;
+  animation: spaceStarBreath 9s ease-in-out infinite;
+}
+
+@keyframes spaceStarBreath {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.78; }
+}
+
+/* Suppress old oversized neon ambient blobs */
+.bg-glow {
+  display: none;
+}
+
+/* Discreet radial screen-edge vignette communicating active UI mode */
+.bg-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  box-shadow:
+    inset 0 0 88px rgba(var(--vignette-rgb, 255, 58, 118), 0.065),
+    inset 0 0 180px rgba(2, 4, 14, 0.56);
+  transition: box-shadow 0.45s ease;
+}
+
+.hidden { display: none !important; }
+.ico { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+.ico-green { color: var(--emerald); }
+.ico-violet { color: var(--quasar); }
+.ico-cyan { color: var(--cyan); }
+.ico-amber { color: var(--amber); }
+.ico-gold { color: var(--amber-bright); }
+.ico-rose { color: var(--crimson); }

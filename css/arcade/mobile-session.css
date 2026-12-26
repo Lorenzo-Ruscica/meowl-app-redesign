@@ -1,0 +1,25 @@
+@media(max-width:480px){
+ #game-modal .game-modal-card,body.pc-big-game #game-modal .game-modal-card{padding:max(12px,calc(8px + var(--safe-top))) 8px calc(7px + var(--safe-bottom))!important}
+ #game-modal .section-header{margin-bottom:5px!important;flex-wrap:nowrap;gap:6px}
+ #game-modal .section-header h2{flex:1;font-size:1.02rem;white-space:nowrap}
+ #game-modal .gm-header-actions{flex-wrap:nowrap;flex-shrink:0;gap:4px}
+ #game-modal .gm-icon-btn{width:40px!important;height:40px!important}
+ #game-modal .gm-exit-btn{min-height:40px;font-size:.72rem;padding:0 6px!important}
+ #game-stage .gm-topbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:4px;min-height:39px;margin-bottom:5px;padding:4px 7px;font-size:.65rem}
+ #game-stage .gm-topbar>span:not(.gm-pill){min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;line-height:1.05}
+ #game-stage .gm-topbar>span:last-child{text-align:right}
+ #game-stage .gm-topbar strong{display:block;margin-left:0;margin-top:2px;font-size:1.02rem;line-height:1}
+ #game-stage .gm-topbar strong[data-compact-score]::after{font-size:1.02rem}
+ #game-stage .gm-topbar>span:nth-child(2).gm-pill{order:0;flex:none;max-width:100%;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.05;max-height:29px;font-size:.64rem;padding:4px 5px;text-align:center}
+ #game-stage .gm-topbar>button{padding:5px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.7rem}
+ #game-stage .bb-score-line{gap:4px;flex-wrap:nowrap;white-space:nowrap;font-size:.72rem;min-width:0}
+ #game-stage .bb-avatar-cluster{gap:6px}
+ #game-stage .pg-controls .pg-action{font-size:.85rem}
+}
+@media(max-width:360px){
+ #game-modal .gm-exit-btn{font-size:.65rem}
+ #game-stage .pg-controls .pg-action{font-size:.78rem;gap:3px}
+ #game-stage .pg-controls .pg-action svg{width:15px;height:15px}
+ .pg-field-hud{gap:3px;left:4px;right:4px}
+ .pg-field-hud .pg-status-chip{gap:2px;padding:2px 3px}
+}

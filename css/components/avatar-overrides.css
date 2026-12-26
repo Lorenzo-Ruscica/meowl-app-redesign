@@ -1,0 +1,6 @@
+#avatar-modal .modal-card{max-height:min(86dvh,760px);display:flex;flex-direction:column;overflow:hidden}
+#avatar-modal .avatar-preview-box{margin:0 0 10px;flex-shrink:0;min-height:80px}
+#avatar-modal .avatar-grid{overflow:auto;min-height:90px;max-height:42dvh;padding:2px;overscroll-behavior:contain}
+#avatar-modal #btn-confirm-avatar{flex-shrink:0}
+
+#avatar-modal .avatar-grid{overflow-x:hidden;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;min-width:0} #avatar-modal .avatar-grid::-webkit-scrollbar{display:none;width:0;height:0}

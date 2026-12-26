@@ -1,0 +1,5 @@
+.gm-exit-sheet{background:var(--card-strong,#151d2f);border-color:var(--border);box-shadow:0 20px 70px #0009,inset 0 1px 0 #ffffff17;width:min(100%,340px)}
+.gm-exit-sheet,.gm-exit-btn{font-family:'Space Grotesk',sans-serif;font-weight:600}
+.gm-exit-sheet p{color:#ecedf5;font-size:.88rem}
+.gm-exit-sheet .btn{font-size:.96rem;min-height:48px;display:flex;align-items:center;justify-content:center}
+.gm-exit-sheet .gm-end-action{background:#291725;color:#fecdd3;border:1px solid #be123c66}

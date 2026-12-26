@@ -1,0 +1,9 @@
+# Configurazione live locale (non committare credenziali)
+config.live.js
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+*.log

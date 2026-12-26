@@ -1,0 +1,32 @@
+/* Sober New Year Theme: midnight champagne & warm gold glass accents */
+body.theme-newyear {
+  --vignette-rgb: 232, 194, 102;
+}
+body.theme-newyear .snow-canvas {
+  opacity: 1;
+}
+body.theme-newyear:not(.mode-admin) .glass-card {
+  border-color: rgba(232, 198, 106, 0.22);
+  border-top-color: rgba(243, 217, 153, 0.36);
+}
+body.theme-newyear:not(.mode-admin) .top-hud-bg {
+  background: radial-gradient(ellipse at 92% -35%, rgba(232, 198, 106, 0.16), transparent 55%), rgba(10, 15, 34, 0.84);
+  border-color: rgba(232, 198, 106, 0.26);
+  border-top-color: rgba(243, 217, 153, 0.40);
+}
+.pill-newyear {
+  color: #f3d999;
+  background: rgba(16, 23, 50, 0.78);
+  border: 1px solid rgba(232, 198, 106, 0.42);
+  font-weight: 800;
+}
+.pill-xmas-cd {
+  background: rgba(16, 23, 50, 0.78);
+  color: #f3d999;
+  border-color: rgba(232, 198, 106, 0.36);
+}
+body.mode-admin .snow-canvas,
+body.perf-game-active .snow-canvas,
+body.perf-battery-saver .snow-canvas {
+  opacity: 0 !important;
+}

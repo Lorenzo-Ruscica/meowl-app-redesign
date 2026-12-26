@@ -1,0 +1,15 @@
+/* Mobile-first game surface: HUD updates cannot consume extra height. */
+#game-stage .gm-hint:not(.gm-result){display:none!important}
+#game-stage .gm-result{font-family:"Space Grotesk",sans-serif;font-weight:600;margin:6px 0;line-height:1.25}
+#game-stage .gm-topbar,#game-stage .bb-score-line{font-family:"Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+#game-stage .gm-topbar strong,#game-stage .bb-score-line strong{font-family:"Space Grotesk",sans-serif;font-weight:700}
+#game-stage strong[data-compact-score]{font-size:0!important;white-space:nowrap;letter-spacing:0}
+#game-stage strong[data-compact-score]::after{content:attr(data-compact-score);font:700 1.15rem "Space Grotesk",sans-serif;letter-spacing:-.015em;white-space:nowrap}
+#game-stage .bb-score-line strong[data-compact-score]::after{font-size:.85rem}
+#game-stage .gm-topbar{flex-wrap:nowrap;gap:6px;min-width:0}
+#game-stage .gm-topbar>span{min-width:0}
+#game-stage .gm-topbar>span:not(.gm-pill){white-space:nowrap}
+#game-stage .gm-topbar .gm-pill{flex:0 1 auto;min-width:0;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#game-stage .jg-powers{flex-shrink:0;min-width:0;white-space:nowrap;padding:5px 9px;margin-bottom:4px;gap:6px;font-size:.72rem}
+#game-stage .jg-powers>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#game-stage .jg-powers>span:last-child{flex-shrink:0}

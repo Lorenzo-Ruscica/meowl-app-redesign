@@ -1,0 +1,9 @@
+/* Liquid Glass keeps switches crisp and accent-harmonized. */
+body.theme-liquid-glass .switch-btn{background:rgba(8,12,28,.54);border-color:rgba(175,204,255,.22);color:var(--dim);box-shadow:none}
+body.theme-liquid-glass .switch-btn.on{background:rgba(var(--accent-rgb,255,72,126),.14);border-color:rgba(var(--accent-rgb,255,72,126),.52);color:var(--accent-bright,#ff94b4);box-shadow:none}
+#game-modal button,#game-modal .gm-topbar,#game-modal .gm-pill,#game-modal .gm-exit-sheet{font-family:var(--font-sans)}
+#game-modal .gm-exit-btn{font-weight:700!important;font-size:.78rem;letter-spacing:0}
+.gm-exit-sheet{gap:9px;padding:20px}
+.gm-exit-sheet h3{font-family:var(--font-display);font-weight:700;letter-spacing:-.015em}
+.gm-exit-sheet p{font-weight:500;line-height:1.42;color:var(--muted)}
+.gm-exit-sheet .pg-action{font-weight:700;font-size:.86rem;letter-spacing:0;border-radius:var(--radius-md);min-height:38px}

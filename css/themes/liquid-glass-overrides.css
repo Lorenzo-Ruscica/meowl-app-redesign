@@ -1,0 +1,6 @@
+/* Light optical glass helpers (kept minimal so liquid-glass.css stays clean & airy) */
+.gm-exit-sheet .btn-ghost {
+  color: #f4f7ff;
+  background: rgba(12, 18, 40, 0.56);
+  border-color: rgba(120, 152, 255, 0.28);
+}

@@ -1,0 +1,176 @@
+/* ==================== GAME-MODE PERFORMANCE LOCK (120fps) ==================== */
+/* Mentre una partita è attiva, disattiva TUTTE le animazioni, transizioni e rendering fuori dal gioco */
+body.perf-game-active .snow-canvas,
+body.perf-game-active .bg-mesh,
+body.perf-game-active .bg-glow {
+  display: none !important;
+}
+body.perf-game-active > :not(#game-modal):not(#toast),
+body.perf-game-active > :not(#game-modal):not(#toast) *,
+body.perf-game-active > :not(#game-modal):not(#toast) *::before,
+body.perf-game-active > :not(#game-modal):not(#toast) *::after {
+  animation: none !important;
+  transition: none !important;
+}
+body.perf-game-active #app-shell {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+body.perf-game-active #game-modal {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(5, 8, 16, 0.96);
+}
+.game-card, .friend-card {
+  contain: layout style;
+}
+
+/* Battery Saver Mode (disables heavy blur, ambient glow, snow & string lights) */
+body.perf-battery-saver .snow-canvas,
+body.perf-battery-saver .bg-glow,
+body.perf-battery-saver .xmas-garland,
+body.perf-battery-saver .xmas-minimal-strand {
+  display: none !important;
+}
+body.perf-battery-saver .glass-card,
+body.perf-battery-saver .top-hud,
+body.perf-battery-saver .bottom-nav {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(14, 18, 32, 0.96) !important;
+}
+
+/* Podium ranks in Classifica */
+.rank-gold { color: #facc15 !important; font-size: 0.96rem !important; }
+.rank-silver { color: #e2e8f0 !important; font-size: 0.92rem !important; }
+.rank-bronze { color: #fb923c !important; font-size: 0.9rem !important; }
+
+/* Offline last-seen red highlight */
+.seen-offline {
+  color: #fb7185 !important;
+  font-weight: 600;
+}
+.friend-live-badge.live-offline {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.34);
+}
+.friend-live-badge.live-offline .mini-dot {
+  background: #f43f5e;
+  box-shadow: 0 0 6px rgba(244, 63, 94, 0.7);
+}
+
+/* Rich Score Card inside Global Chat */
+.chat-score-card {
+  margin-top: 6px;
+  padding: 10px 11px;
+  border-radius: 13px;
+  background: rgba(8, 12, 24, 0.68);
+  border: 1px solid color-mix(in srgb, var(--sc-accent, #8b5cf6) 40%, rgba(255, 255, 255, 0.1));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 176px;
+}
+.csc-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.csc-ico {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--sc-accent, #8b5cf6) 20%, transparent);
+  color: var(--sc-accent, #a78bfa);
+  flex-shrink: 0;
+}
+.csc-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  color: #f8fafc;
+  flex: 1;
+}
+.csc-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(52, 211, 153, 0.18);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.36);
+}
+.csc-badge.csc-loss {
+  background: rgba(244, 63, 94, 0.18);
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.36);
+}
+.chat-wd-board {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  padding: 6px 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.chat-wd-row {
+  display: flex;
+  gap: 4px;
+}
+.chat-wd-tile {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  display: inline-block;
+}
+.chat-wd-tile.c-g { background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.35); }
+.chat-wd-tile.c-y { background: #f59e0b; box-shadow: 0 0 6px rgba(245, 158, 11, 0.3); }
+.chat-wd-tile.c-b { background: #334155; }
+.csc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.csc-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.csc-play-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--sc-accent, #8b5cf6) 45%, transparent);
+  background: color-mix(in srgb, var(--sc-accent, #8b5cf6) 18%, transparent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.csc-play-btn:active { transform: scale(0.95); }
+
+/* Wordle invalid word shake */
+.wd-invalid-shake {
+  border-color: rgba(244, 63, 94, 0.72) !important;
+  animation: wdShake 0.34s ease;
+}
+@keyframes wdShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.wd-pill-err {
+  background: rgba(244, 63, 94, 0.24) !important;
+  color: #fda4af !important;
+}
+

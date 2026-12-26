@@ -1,0 +1,54 @@
+.gb-world{height:385px;position:relative;overflow:hidden;border-radius:16px;border:1px solid #355969;background:radial-gradient(ellipse at 50% 24%,#174b60 0%,#102a41 42%,#081624 85%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:15px 12px}
+.gb-orbit{position:absolute;inset:12% -25% auto;height:56%;background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 26px,rgba(101,228,220,.065) 27px 28px);pointer-events:none}
+.gb-heading,.gb-progress{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px}
+.gb-heading>span{font-size:.63rem;letter-spacing:.18em;color:#8ce4df}
+.gb-heading>strong{font-size:.92rem;color:#f0fff9;text-align:center}
+.gb-bridge{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:4px;width:min(78%,240px);flex:1;min-height:0;padding:8px 0}
+.gb-row{display:flex;justify-content:center;gap:7px;height:calc(38px - var(--row)*1.5px);min-height:14px;transform:scale(calc(1 - var(--row)*.038));}
+.gb-panel{width:46%;border-radius:6px;position:relative;border:1px solid #4590a0;background:linear-gradient(150deg,#2c5e70a0,#0e314abb);box-shadow:0 4px 0 #071c2b88;overflow:hidden}
+.gb-panel::after{content:"";position:absolute;inset:3px 35% 3px 15%;background:linear-gradient(115deg,transparent 35%,#d1fff51c 36% 48%,transparent 49%);pointer-events:none}
+.gb-panel.lit{background:linear-gradient(150deg,#ddfff5,#39cbbd);border-color:#e0fff8;box-shadow:0 0 16px #59efc6}
+.gb-panel.safe{background:linear-gradient(150deg,#258b7b,#155a58);border-color:#75e7c7}
+.gb-panel.active{border:2px solid #91d6db}
+.gb-panel.crack{border-color:#fb7185;background:repeating-linear-gradient(54deg,#5f243a 0 8px,#ec8995 9px 10px,#5f243a 11px 20px)}
+.gb-progress{flex-direction:row;justify-content:space-between;width:100%;color:#85e6de;font-size:.9rem;font-weight:700}
+.gb-start{width:100%;margin-top:8px;min-height:40px}
+.gb-start[hidden]{display:none}
+.f1-card-lights{display:flex;gap:3px;align-items:center;justify-content:center}
+.f1-card-lights i{display:block;width:6px;height:6px;border-radius:50%;background:#743447;animation:fxF1Lights 3s ease-in-out infinite}
+.f1-card-lights i:nth-child(2){animation-delay:.45s}.f1-card-lights i:nth-child(3){animation-delay:.9s}
+@media(prefers-reduced-motion:reduce){.f1-card-lights i{animation:none;background:#ef4444}}
+@media(max-width:360px){.pg-status-chip svg{width:11px;height:11px}.pg-status-chip{font-size:.55rem;gap:2px;padding:4px 2px}.pg-action{font-size:.72rem}.pg-action kbd{display:none}}
+
+
+
+/* Crystal Crossing: tactile crystal controls, same visual grammar as Pong. */
+.gb-action {background:linear-gradient(150deg,#173b4a,#102534);border-color:#407281;color:#d9fffa;min-height:48px;box-shadow:inset 0 1px #b4fff218;transition:background .16s,border-color .16s,transform .12s,opacity .16s}
+.gb-action svg {color:#81e7d8}
+.gb-action kbd {color:#a1d6d3;border-color:#416b77;white-space:nowrap}
+.gb-action:disabled {opacity:.46;cursor:default}
+.gb-action:not(:disabled):active,.gb-start:active {transform:translateY(1px)}
+.gb-action:focus-visible,.gb-start:focus-visible {outline:2px solid #9ff5e7;outline-offset:3px}
+@media (hover:hover) {.gb-action:not(:disabled):hover {background:#235465;border-color:#79dcd0}.gb-start:hover {background:#21666a}}
+.gb-start {background:linear-gradient(135deg,#237673,#174a57);border-color:#66cabb;color:#edfffd;min-height:45px}
+@media(prefers-reduced-motion:reduce){.gb-action,.gb-start {transition:none}}
+
+
+.gb-panel.gb-void{background:#07152180;box-shadow:inset 0 2px 6px #0007;border:1px dashed #30606b55;overflow:visible}
+.gb-panel.gb-void::after{display:none}
+.gb-shattering i{position:absolute;inset:1px;background:linear-gradient(140deg,#d9ffff,#3c9bae88);clip-path:polygon(0 0,50% 50%,0 100%);pointer-events:none;animation:gbShard 1.05s cubic-bezier(.15,.6,.4,1) both;--dx:-27px;--dy:24px;--rot:-48deg}
+.gb-shattering i:nth-child(2){clip-path:polygon(0 0,100% 0,50% 50%);--dx:5px;--dy:-23px;--rot:27deg}
+.gb-shattering i:nth-child(3){clip-path:polygon(100% 0,100% 100%,50% 50%);--dx:30px;--dy:18px;--rot:56deg}
+.gb-shattering i:nth-child(4){clip-path:polygon(0 100%,100% 100%,50% 50%);--dx:-4px;--dy:38px;--rot:-29deg}
+@keyframes gbShard{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.5)}}
+@media(prefers-reduced-motion:reduce){.gb-shattering i{animation-duration:.1s}}
+
+/* Lucky round: the same Meowl avatar traverses the actual pane centers. */
+.gb-meowl{position:absolute;left:0;top:0;width:clamp(29px,7vw,44px);aspect-ratio:1;z-index:5;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 5px 5px #000b)}
+.gb-meowl[hidden]{display:none}
+.gb-meowl img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #bdfff0;box-shadow:0 0 12px #61e9c866;background:#274f60}
+.gb-panel.gb-shattering{isolation:isolate;animation:gbPaneImpact .36s ease-out both}
+.gb-shattering i:nth-child(5){clip-path:polygon(25% 0,50% 50%,75% 0);--dx:16px;--dy:-38px;--rot:68deg}
+.gb-shattering i:nth-child(6){clip-path:polygon(20% 100%,50% 50%,80% 100%);--dx:12px;--dy:45px;--rot:-72deg}
+@keyframes gbPaneImpact{0%{box-shadow:0 0 19px #e2ffff,inset 0 0 12px #fff;filter:brightness(1.7)}100%{box-shadow:inset 0 2px 6px #0007;filter:none}}
+@media(prefers-reduced-motion:reduce){.gb-panel.gb-shattering{animation:none}}

@@ -1,0 +1,125 @@
+/* ==================== SCROLLBAR-FREE ANIMATED LEADERBOARD CAROUSEL ==================== */
+.filter-row,
+.lb-tabs-track {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.filter-row::-webkit-scrollbar,
+.lb-tabs-track::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+.lb-tabs-carousel {
+  position: relative;
+  margin-bottom: 12px;
+}
+.lb-tabs-track {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 5px 30px 7px;
+  scroll-behavior: smooth;
+  cursor: grab;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+}
+.lb-tabs-track.dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+}
+.lb-scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 23, 42, 0.88);
+  color: #f8fafc;
+  font-size: 1.1rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+}
+.lb-scroll-btn:hover {
+  transform: translateY(-50%) scale(1.12);
+  background: rgba(30, 41, 59, 0.96);
+}
+.lb-scroll-btn:active {
+  transform: translateY(-50%) scale(0.92);
+}
+.lb-scroll-left { left: 2px; }
+.lb-scroll-right { right: 2px; }
+
+.lb-game-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  transition:
+    transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease;
+}
+.lb-game-pill:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: var(--pill-accent, var(--accent));
+  box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--pill-accent, #7c3aed) 55%, transparent);
+}
+.lb-game-pill:active {
+  transform: scale(0.95);
+}
+.lb-game-pill.active {
+  border-color: var(--pill-accent, var(--accent)) !important;
+  box-shadow: 0 0 18px -2px color-mix(in srgb, var(--pill-accent, #7c3aed) 65%, transparent) !important;
+  animation: lbPillPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.lb-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pill-accent, #a78bfa);
+  box-shadow: 0 0 8px var(--pill-accent, #a78bfa);
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+.lb-game-pill.active .lb-pill-dot {
+  transform: scale(1.3);
+}
+@keyframes lbPillPop {
+  0% { transform: scale(0.9); }
+  55% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.lb-list-animate .friend-card {
+  opacity: 0;
+  animation: lbRowIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--row-idx, 0) * 40ms);
+}
+@keyframes lbRowIn {
+  0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+
+
+.lb-game-select{display:block;width:100%;margin:4px 0 14px;min-height:44px;font-size:.9rem;font-family:inherit;font-weight:650;color:var(--text);color-scheme:dark;appearance:none;-webkit-appearance:none;padding:11px 40px 11px 14px;border:1px solid var(--border);border-radius:13px;background:linear-gradient(45deg,transparent 50%,#a7b3c9 50%) calc(100% - 19px) 50%/6px 6px no-repeat,linear-gradient(135deg,#a7b3c9 50%,transparent 50%) calc(100% - 13px) 50%/6px 6px no-repeat,rgba(13,17,29,.92);cursor:pointer}
+.lb-game-select:focus-visible{outline:2px solid var(--violet-bright);outline-offset:2px}.lb-game-select option{background:#121829;color:#f1f5f9}

@@ -1,0 +1,463 @@
+/* ==================== PER-GAME AMBIENT CARD ANIMATIONS ==================== */
+.game-card {
+  position: relative;
+  overflow: hidden;
+  contain: layout paint;
+}
+.game-card > :not(.gcard-fx):not(.meteor-card-fx):not(.oos-banner) {
+  position: relative;
+  z-index: 1;
+}
+.gcard-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 0;
+  opacity: 0.65;
+}
+.gcard-fx > span {
+  position: absolute;
+  display: block;
+}
+
+/* Pause decorative card animations during gameplay or battery saver */
+body.perf-game-active .gcard-fx *,
+body.perf-game-active .mc-meteor,
+body.perf-battery-saver .gcard-fx *,
+body.perf-battery-saver .mc-meteor {
+  animation-play-state: paused !important;
+}
+
+/* 1. Block Blast — 3 falling mini-blocks */
+.fx-b {
+  top: -16px;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: rgba(167, 139, 250, 0.52);
+  border: 1px solid rgba(221, 214, 254, 0.55);
+  animation: fxBlockDrop 3.6s ease-in infinite;
+}
+.fx-b.b1 { left: 18%; animation-delay: 0s; background: rgba(167, 139, 250, 0.52); }
+.fx-b.b2 { left: 56%; width: 13px; height: 13px; animation-delay: 1.2s; background: rgba(192, 132, 252, 0.45); }
+.fx-b.b3 { left: 82%; width: 9px; height: 9px; animation-delay: 2.3s; background: rgba(129, 140, 248, 0.52); }
+@keyframes fxBlockDrop {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.9; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(180px) rotate(140deg); opacity: 0; }
+}
+
+/* 2. Flappy Avatar — floating feathers/sparkles + gliding pipe bar */
+.fx-f.f1, .fx-f.f2 {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #86efac;
+  box-shadow: 0 0 8px #4ade80;
+  animation: fxFloatUp 3.4s ease-in-out infinite;
+}
+.fx-f.f1 { left: 22%; bottom: 10%; animation-delay: 0s; }
+.fx-f.f2 { left: 74%; bottom: 24%; animation-delay: 1.6s; }
+.fx-f.f3 {
+  right: -18px;
+  bottom: 0;
+  width: 10px;
+  height: 46%;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, rgba(74, 222, 128, 0.42), rgba(22, 163, 74, 0.14));
+  border-top: 2px solid rgba(134, 239, 172, 0.5);
+  animation: fxPipeGlide 4.2s linear infinite;
+}
+@keyframes fxFloatUp {
+  0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translate(12px, -95px) scale(1.1); opacity: 0; }
+}
+@keyframes fxPipeGlide {
+  0% { transform: translateX(0); opacity: 0; }
+  12% { opacity: 0.85; }
+  85% { opacity: 0.85; }
+  100% { transform: translateX(-220px); opacity: 0; }
+}
+
+/* 3. 2048 Glass — 2 sliding glass mini-tiles */
+.fx-t {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.24);
+  border: 1px solid rgba(186, 230, 253, 0.48);
+  backdrop-filter: blur(1px);
+  animation: fxTileSlide 3.8s ease-in-out infinite;
+}
+.fx-t.t1 { top: 28%; left: 12%; }
+.fx-t.t2 { bottom: 22%; right: 14%; animation-delay: 1.9s; background: rgba(14, 165, 233, 0.28); }
+@keyframes fxTileSlide {
+  0%, 100% { transform: translate(0, 0) scale(0.92); opacity: 0.3; }
+  45% { transform: translate(58px, 0) scale(1.06); opacity: 0.85; }
+  75% { transform: translate(58px, 18px) scale(0.96); opacity: 0.55; }
+}
+
+/* 4. Riflessi F1 — 3 sequential start lights */
+.fx-l {
+  top: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(251, 113, 133, 0.25);
+  box-shadow: 0 0 0 rgba(239, 68, 68, 0);
+  animation: fxF1Lights 3s ease-in-out infinite;
+}
+.fx-l.l1 { right: 42px; animation-delay: 0s; }
+.fx-l.l2 { right: 28px; animation-delay: 0.45s; }
+.fx-l.l3 { right: 14px; animation-delay: 0.9s; }
+@keyframes fxF1Lights {
+  0%, 15% { background: rgba(251, 113, 133, 0.22); box-shadow: none; }
+  25%, 70% { background: #ef4444; box-shadow: 0 0 10px 2px rgba(239, 68, 68, 0.85); }
+  82%, 100% { background: #22c55e; box-shadow: 0 0 10px 2px rgba(34, 197, 94, 0.75); }
+}
+
+/* 5. Stack Tower — 3 sliding horizontal bars */
+.fx-s {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.18), rgba(251, 191, 36, 0.65), rgba(251, 191, 36, 0.18));
+  animation: fxStackSlide 3.2s ease-in-out infinite;
+}
+.fx-s.s1 { bottom: 38px; left: 10%; width: 42%; animation-delay: 0s; }
+.fx-s.s2 { bottom: 26px; left: 22%; width: 34%; animation-delay: 1.05s; }
+.fx-s.s3 { bottom: 14px; left: 14%; width: 46%; animation-delay: 2.1s; }
+@keyframes fxStackSlide {
+  0%, 100% { transform: translateX(-8px); opacity: 0.35; }
+  50% { transform: translateX(62px); opacity: 0.85; }
+}
+
+/* 6. Parola del Giorno (Wordle) — 3 gently flipping letter squares */
+.fx-w {
+  top: 56%;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  background: rgba(52, 211, 153, 0.24);
+  animation: fxWordFlip 3.4s ease-in-out infinite;
+}
+.fx-w.w1 { right: 44px; animation-delay: 0s; }
+.fx-w.w2 { right: 28px; animation-delay: 0.55s; background: rgba(250, 204, 21, 0.3); border-color: rgba(250, 204, 21, 0.55); }
+.fx-w.w3 { right: 12px; animation-delay: 1.1s; }
+@keyframes fxWordFlip {
+  0%, 40%, 100% { transform: perspective(120px) rotateX(0deg); opacity: 0.4; }
+  65% { transform: perspective(120px) rotateX(180deg); opacity: 0.95; }
+}
+
+/* 7. Simon Glow — 4 pulsing neon dots */
+.fx-p {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  opacity: 0.25;
+  animation: fxSimonPulse 2.8s ease-in-out infinite;
+}
+.fx-p.p1 { right: 26px; top: 38%; background: #4ade80; box-shadow: 0 0 10px #4ade80; animation-delay: 0s; }
+.fx-p.p2 { right: 12px; top: 38%; background: #fb7185; box-shadow: 0 0 10px #fb7185; animation-delay: 0.7s; }
+.fx-p.p3 { right: 26px; top: 52%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 1.4s; }
+.fx-p.p4 { right: 12px; top: 52%; background: #facc15; box-shadow: 0 0 10px #facc15; animation-delay: 2.1s; }
+@keyframes fxSimonPulse {
+  0%, 60%, 100% { transform: scale(0.85); opacity: 0.22; }
+  22% { transform: scale(1.32); opacity: 1; }
+}
+
+/* 8. Basket Flick — 1 arcing basketball dot */
+.fx-bk.bk1 {
+  left: 12%;
+  bottom: 18%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fdba74, #ea580c);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.75);
+  animation: fxBasketArc 2.8s ease-in-out infinite;
+}
+@keyframes fxBasketArc {
+  0% { transform: translate(0, 0) scale(0.85); opacity: 0; }
+  12% { opacity: 0.95; }
+  50% { transform: translate(74px, -68px) scale(1.08); opacity: 1; }
+  88% { opacity: 0.85; }
+  100% { transform: translate(136px, -6px) scale(0.8); opacity: 0; }
+}
+
+/* 9. Mini-Golf Neon — rolling ball + glowing hole */
+.fx-g.g1 {
+  left: 12%;
+  bottom: 26%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f8fafc;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+  animation: fxGolfRoll 3.2s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+.fx-g.g2 {
+  right: 18%;
+  bottom: 24%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(6, 78, 59, 0.65);
+  border: 1.5px solid #34d399;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
+}
+@keyframes fxGolfRoll {
+  0% { transform: translateX(0) scale(1); opacity: 0; }
+  12% { opacity: 0.95; }
+  72% { transform: translateX(104px) scale(0.95); opacity: 0.95; }
+  86%, 100% { transform: translateX(104px) scale(0.2); opacity: 0; }
+}
+
+/* 10. Air Hockey — ricocheting neon puck + center divider */
+.fx-hk.hk1 {
+  top: 48%;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.55);
+  animation: fxHockeyPuck 3.4s linear infinite;
+}
+.fx-hk.hk2 {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.35), transparent);
+}
+@keyframes fxHockeyPuck {
+  0% { transform: translate(-54px, -28px); opacity: 0.75; }
+  25% { transform: translate(52px, 18px); opacity: 1; }
+  50% { transform: translate(-44px, 34px); opacity: 0.85; }
+  75% { transform: translate(48px, -30px); opacity: 1; }
+  100% { transform: translate(-54px, -28px); opacity: 0.75; }
+}
+
+/* 11. Palleggi Calcio — bouncing ball */
+.fx-jg.jg1 {
+  right: 22%;
+  bottom: 18%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fef9c3, #eab308);
+  box-shadow: 0 0 10px rgba(234, 179, 8, 0.72);
+  animation: fxJuggleBounce 1.5s cubic-bezier(0.32, 0.04, 0.45, 0.96) infinite;
+}
+@keyframes fxJuggleBounce {
+  0%, 100% { transform: translateY(0) scale(1.08, 0.9); }
+  50% { transform: translateY(-56px) scale(0.95, 1.05); }
+}
+
+/* 12. Bowling Flick — rolling ball + 3 tiny pins */
+.fx-bw.bw1 {
+  left: -14px;
+  bottom: 24%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f9a8d4, #ec4899);
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.75);
+  animation: fxBowlRoll 3s ease-in infinite;
+}
+.fx-bw.bw2, .fx-bw.bw3, .fx-bw.bw4 {
+  right: 16px;
+  bottom: 24%;
+  width: 4px;
+  height: 12px;
+  border-radius: 2px;
+  background: rgba(248, 250, 252, 0.78);
+  animation: fxPinScatter 3s ease-out infinite;
+}
+.fx-bw.bw2 { right: 24px; --px: -10px; --pr: -48deg; }
+.fx-bw.bw3 { right: 17px; --px: 4px; --pr: 62deg; }
+.fx-bw.bw4 { right: 10px; --px: 14px; --pr: 88deg; }
+@keyframes fxBowlRoll {
+  0% { transform: translateX(0); opacity: 0; }
+  12% { opacity: 0.95; }
+  74% { transform: translateX(132px); opacity: 0.95; }
+  100% { transform: translateX(160px); opacity: 0; }
+}
+@keyframes fxPinScatter {
+  0%, 66% { transform: translate(0, 0) rotate(0deg); opacity: 0.7; }
+  88% { transform: translate(var(--px, 8px), -18px) rotate(var(--pr, 60deg)); opacity: 0.9; }
+  100% { transform: translate(var(--px, 8px), 4px) rotate(var(--pr, 60deg)); opacity: 0; }
+}
+
+/* 13. Tennis Smash — zipping neon ball + faint net line */
+.fx-tn.tn1 {
+  top: 46%;
+  left: 14%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d9f99d;
+  box-shadow: 0 0 10px #84cc16;
+  animation: fxTennisZip 2s ease-in-out infinite;
+}
+.fx-tn.tn2 {
+  top: 18%;
+  bottom: 18%;
+  left: 50%;
+  width: 1px;
+  border-left: 1.5px dashed rgba(248, 250, 252, 0.28);
+}
+@keyframes fxTennisZip {
+  0%, 100% { transform: translate(0, -14px) scale(0.9); }
+  50% { transform: translate(118px, 18px) scale(1.12); }
+}
+
+/* 14. Tiro con l'Arco — 2 flying arrows + faint target rings */
+.fx-ar.ar1, .fx-ar.ar2 {
+  left: -30px;
+  width: 28px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0), #fde047 85%, #ffffff);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.65);
+  animation: fxArrowFly 2.6s ease-out infinite;
+}
+.fx-ar.ar1 { top: 34%; animation-delay: 0s; }
+.fx-ar.ar2 { top: 58%; animation-delay: 1.3s; }
+.fx-ar.ar3 {
+  right: 10px;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  border-radius: 50%;
+  border: 2px solid rgba(245, 158, 11, 0.42);
+  box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.12), inset 0 0 0 8px rgba(239, 68, 68, 0.35);
+}
+@keyframes fxArrowFly {
+  0% { transform: translateX(0) rotate(-3deg); opacity: 0; }
+  12% { opacity: 1; }
+  72% { transform: translateX(158px) rotate(-1deg); opacity: 0.95; }
+  100% { transform: translateX(162px) rotate(-1deg); opacity: 0; }
+}
+
+/* 15. Tiro al Piattello — 2 arcing orange clay discs */
+.fx-sk {
+  bottom: 12%;
+  width: 14px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fdba74, #ea580c);
+  box-shadow: 0 0 8px rgba(249, 115, 22, 0.72);
+  animation: fxSkeetArc 3s ease-in-out infinite;
+}
+.fx-sk.sk1 { left: 8%; animation-delay: 0s; --sx: 128px; --sy: -72px; }
+.fx-sk.sk2 { right: 8%; animation-delay: 1.5s; --sx: -128px; --sy: -64px; }
+@keyframes fxSkeetArc {
+  0% { transform: translate(0, 0) scale(0.85); opacity: 0; }
+  14% { opacity: 0.95; }
+  52% { transform: translate(calc(var(--sx) * 0.52), var(--sy)) scale(1.05); opacity: 1; }
+  90% { opacity: 0.75; }
+  100% { transform: translate(var(--sx), -18px) scale(0.7); opacity: 0; }
+}
+
+/* 16. Caccia Wild — drifting sniper scope crosshair */
+.fx-ht.ht1 {
+  right: 18px;
+  top: 42%;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(34, 197, 94, 0.58);
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
+  animation: fxHunterScope 4.6s ease-in-out infinite;
+}
+.fx-ht.ht1::before, .fx-ht.ht1::after {
+  content: '';
+  position: absolute;
+  background: rgba(74, 222, 128, 0.55);
+}
+.fx-ht.ht1::before { left: 50%; top: -4px; bottom: -4px; width: 1px; transform: translateX(-50%); }
+.fx-ht.ht1::after { top: 50%; left: -4px; right: -4px; height: 1px; transform: translateY(-50%); }
+@keyframes fxHunterScope {
+  0%, 100% { transform: translate(-24px, -10px) scale(0.95); opacity: 0.55; }
+  33% { transform: translate(2px, 12px) scale(1.06); opacity: 0.95; }
+  66% { transform: translate(-10px, 18px) scale(0.98); opacity: 0.8; }
+}
+
+/* Disable browser image copy/drag/callout inside mini-games */
+#game-modal canvas,
+#game-modal img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* ==================== ENHANCED GAME CARD SPRING ANIMATIONS ==================== */
+.game-card {
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.game-card:not(.game-card-oos):hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: color-mix(in srgb, var(--game-accent, #7c3aed) 72%, rgba(255, 255, 255, 0.35));
+  box-shadow:
+    0 12px 26px -8px rgba(0, 0, 0, 0.55),
+    0 0 22px -6px color-mix(in srgb, var(--game-accent, #7c3aed) 60%, transparent);
+}
+.game-card:not(.game-card-oos):active {
+  transform: translate3d(0, 1px, 0);
+  filter: brightness(0.94);
+}
+.game-card .game-ico-badge {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.26s ease;
+}
+.game-card:not(.game-card-oos):hover .game-ico-badge {
+  transform: scale(1.12) rotate(-5deg);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--game-accent, #7c3aed) 65%, transparent);
+}
+
+/* 17. Pong — 2 glowing blocks + ricocheting cyan ball */
+.fx-pg.pg1, .fx-pg.pg2 {
+  top: 14%;
+  width: 24px;
+  height: 11px;
+  border-radius: 3px;
+  background: rgba(56, 189, 248, 0.28);
+  border: 1px solid rgba(125, 211, 252, 0.52);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.35);
+}
+.fx-pg.pg1 { right: 44px; animation: fxPongBrick 2.6s ease-in-out infinite; }
+.fx-pg.pg2 { right: 14px; top: 28%; background: rgba(168, 85, 247, 0.3); border-color: rgba(216, 180, 254, 0.52); animation: fxPongBrick 2.6s ease-in-out 1.3s infinite; }
+.fx-pg.pg3 {
+  bottom: 16%;
+  left: 36%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  box-shadow: 0 0 10px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.65);
+  animation: fxPongBall 2.6s linear infinite;
+}
+@keyframes fxPongBrick {
+  0%, 72%, 100% { opacity: 0.55; transform: scale(1); }
+  82% { opacity: 1; transform: scale(1.1); }
+}
+@keyframes fxPongBall {
+  0% { transform: translate(0, 0); opacity: 0.9; }
+  32% { transform: translate(42px, -68px); opacity: 1; }
+  66% { transform: translate(82px, -16px); opacity: 0.95; }
+  100% { transform: translate(0, 0); opacity: 0.9; }
+}
+

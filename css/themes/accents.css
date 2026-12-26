@@ -1,0 +1,162 @@
+/* Dynamic Color Accents (live-switched via body[data-accent])
+   Calibrated for high readability on dark Space Glass:
+   - Never alters the dark #060816 canvas or #f4f7ff text contrast
+   - Tints active controls, borders, subtle top glass rim, switches, focus rings & ambient horizon */
+
+body[data-accent="crimson"],
+body[data-accent="rose"] {
+  --accent-rgb: 255, 72, 126;
+  --accent-bright: #ff94b4;
+  --focus-rgb: 255, 72, 126;
+  --focus-color: #ff94b4;
+  --primary-border-rgb: 255, 86, 134;
+  --vignette-rgb: 255, 58, 118;
+  --border-accent: rgba(255, 86, 134, 0.44);
+  --violet: #ef2b68;
+  --violet-bright: #ff94b4;
+  --accent-2: #be124a;
+}
+
+body[data-accent="ocean"] {
+  --accent-rgb: 34, 214, 255;
+  --accent-bright: #80eeff;
+  --focus-rgb: 34, 214, 255;
+  --focus-color: #80eeff;
+  --primary-border-rgb: 34, 214, 255;
+  --vignette-rgb: 34, 214, 255;
+  --border-accent: rgba(34, 214, 255, 0.44);
+  --violet: #0891b2;
+  --violet-bright: #80eeff;
+  --accent-2: #0e7490;
+}
+
+body[data-accent="emerald"] {
+  --accent-rgb: 24, 224, 152;
+  --accent-bright: #7ef5c9;
+  --focus-rgb: 24, 224, 152;
+  --focus-color: #7ef5c9;
+  --primary-border-rgb: 24, 224, 152;
+  --vignette-rgb: 24, 224, 152;
+  --border-accent: rgba(24, 224, 152, 0.44);
+  --violet: #059669;
+  --violet-bright: #7ef5c9;
+  --accent-2: #047857;
+}
+
+body[data-accent="gold"] {
+  --accent-rgb: 245, 190, 56;
+  --accent-bright: #f8de8c;
+  --focus-rgb: 245, 190, 56;
+  --focus-color: #f8de8c;
+  --primary-border-rgb: 245, 190, 56;
+  --vignette-rgb: 245, 190, 56;
+  --border-accent: rgba(245, 190, 56, 0.44);
+  --violet: #d97706;
+  --violet-bright: #f8de8c;
+  --accent-2: #b45309;
+}
+
+body[data-accent="violet"] {
+  --accent-rgb: 196, 108, 250;
+  --accent-bright: #e0b3ff;
+  --focus-rgb: 196, 108, 250;
+  --focus-color: #e0b3ff;
+  --primary-border-rgb: 196, 108, 250;
+  --vignette-rgb: 196, 108, 250;
+  --border-accent: rgba(196, 108, 250, 0.44);
+  --violet: #9333ea;
+  --violet-bright: #e0b3ff;
+  --accent-2: #7e22ce;
+}
+
+body[data-accent="sunset"] {
+  --accent-rgb: 249, 134, 62;
+  --accent-bright: #fdba8c;
+  --focus-rgb: 249, 134, 62;
+  --focus-color: #fdba8c;
+  --primary-border-rgb: 249, 134, 62;
+  --vignette-rgb: 249, 134, 62;
+  --border-accent: rgba(249, 134, 62, 0.44);
+  --violet: #ea580c;
+  --violet-bright: #fdba8c;
+  --accent-2: #c2410c;
+}
+
+body[data-accent="white"] {
+  --accent-rgb: 206, 224, 255;
+  --accent-bright: #eef4ff;
+  --focus-rgb: 206, 224, 255;
+  --focus-color: #eef4ff;
+  --primary-border-rgb: 206, 224, 255;
+  --vignette-rgb: 175, 200, 245;
+  --border-accent: rgba(206, 224, 255, 0.46);
+  --violet: #cbd5e1;
+  --violet-bright: #eef4ff;
+  --accent-2: #94a3b8;
+}
+
+body[data-accent="black"] {
+  --accent-rgb: 132, 158, 208;
+  --accent-bright: #bccce8;
+  --focus-rgb: 132, 158, 208;
+  --focus-color: #bccce8;
+  --primary-border-rgb: 132, 158, 208;
+  --vignette-rgb: 84, 108, 162;
+  --border-accent: rgba(132, 158, 208, 0.36);
+  --violet: #334155;
+  --violet-bright: #bccce8;
+  --accent-2: #1e293b;
+}
+
+/* Mode-reactive subtle screen edge vignette */
+body.mode-admin {
+  --vignette-rgb: 196, 108, 250;
+}
+body.theme-newyear {
+  --vignette-rgb: 232, 194, 102;
+}
+body.theme-christmas {
+  --vignette-rgb: 58, 168, 126;
+}
+
+.color-swatch-btn[data-accent-pick="black"],
+.color-option[data-accent-pick="black"] .color-dot {
+  box-shadow: inset 0 0 0 1px rgba(155, 180, 228, 0.38);
+}
+.color-swatch-btn[data-accent-pick="white"],
+.color-option[data-accent-pick="white"] .color-dot {
+  box-shadow: inset 0 0 0 1px rgba(6, 8, 22, 0.30);
+}
+
+/* Duel Surrender Button & Battle Log Badge */
+.btn-surrender {
+  background: rgba(16, 20, 42, 0.78);
+  border: 1px solid rgba(255, 82, 126, 0.44);
+  color: #f4a8be;
+}
+.btn-surrender:hover {
+  background: rgba(255, 51, 112, 0.14);
+  border-color: rgba(255, 107, 152, 0.72);
+  color: #ffe4ec;
+}
+.duel-surrender-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.duel-surrender-badge.is-loss {
+  background: rgba(16, 20, 42, 0.8);
+  border: 1px solid rgba(255, 82, 126, 0.44);
+  color: #f4a8be;
+}
+.duel-surrender-badge.is-win {
+  background: rgba(14, 24, 46, 0.8);
+  border: 1px solid rgba(18, 242, 157, 0.42);
+  color: #8af9cc;
+}

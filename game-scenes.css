@@ -1,0 +1,107 @@
+/* Right-weighted mini-worlds, clipped into existing cards; text stays above the artwork. */
+.game-card .game-scene{position:absolute;inset:0;z-index:0;opacity:.80;isolation:isolate;mask-image:linear-gradient(90deg,transparent 12%,#000 55%);background:radial-gradient(ellipse at 82% 55%,color-mix(in srgb,var(--game-accent) 24%,transparent),transparent 70%)}
+.game-scene::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff6 .6px,transparent 1.2px) 0 0/19px 19px;opacity:.24}
+.game-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080f1caa 0%,transparent 35%,transparent 72%,#080f1c88);pointer-events:none}
+.game-scene i{position:absolute;display:block;left:var(--x);top:var(--y);transform:translate(-50%,-50%);box-sizing:border-box;font-style:normal}
+.game-card > :not(.gcard-fx):not(.oos-banner){z-index:2}
+.game-card strong,.game-card p,.game-card-foot {text-shadow:0 1px 5px #07101f,0 1px 2px #07101f}
+.game-card-tag{position:relative;z-index:3;backdrop-filter:blur(8px)}
+.game-scene .sc-spark{width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px var(--game-accent);animation:sceneTwinkle 2.4s ease-in-out infinite}
+.sc-square,.sc-falling{width:15px;height:15px;border-radius:3px;border:1px solid #e1ccff88;background:linear-gradient(140deg,#b79dfcaa,#6646bfbb);box-shadow:inset 0 1px #fff3,0 3px #24184b88}
+.sc-falling{width:31px;height:15px;box-shadow:0 14px #9f78f6aa;animation:sceneDrop 3s ease-in-out infinite}
+.sc-cloud{width:44px;height:10px;border-radius:100%;background:#d6e8ff5c;box-shadow:9px -5px 0 #d6e8ff36;animation:sceneFloat 4s ease-in-out infinite}
+.sc-pipe{width:22px;height:39%;transform:translate(-50%,0)!important;background:linear-gradient(90deg,#096c52,#4ade80a6,#155e75);border:1px solid #89f0b066;border-radius:3px;box-shadow:inset 4px 0 #98ffc72a}
+.sc-pipe.bottom{height:40%}
+.sc-bird{width:24px;height:16px;border-radius:54% 60% 48% 58%;background:linear-gradient(135deg,#fff1ad,#eeb541);border:1px solid #ffe7b0;animation:sceneFloat 1.6s ease-in-out infinite}
+.sc-bird::before{content:"";position:absolute;right:2px;top:3px;width:5px;height:5px;border-radius:50%;background:#182335;box-shadow:4px 5px #f97316}
+.sc-bird::after{content:"";position:absolute;left:1px;bottom:2px;width:11px;height:7px;border-radius:70%;background:#fef3c7b9}
+.sc-tile{width:26px;height:26px;display:grid!important;place-items:center;border:1px solid #f4cba88a;border-radius:5px;background:linear-gradient(135deg,#d9b685aa,#a85c4dcc);color:#fff3dd;font:800 12px monospace;box-shadow:0 3px #080f1c66;animation:sceneTile 4s ease-in-out infinite}
+.sc-tile:nth-child(2n){animation-delay:-1.4s;background:linear-gradient(135deg,#fbd68bba,#d98951ad)}
+.scene-wordle .sc-tile{width:21px;height:22px;background:#158a6da6;border-color:#86efac77;font-size:12px}
+.scene-wordle .sc-tile:nth-child(3n){background:#b88b2d99;border-color:#e8c56866}
+.sc-road{width:54%;height:130%;transform:translate(-50%,-10%) skewX(-10deg)!important;background:repeating-linear-gradient(0deg,#b8cadb99 0 9px,transparent 9px 24px) center/2px 100% no-repeat,linear-gradient(90deg,#162d41de,#334155b0,#162d41de);border-inline:3px solid #9db9ca44;animation:sceneRoad .8s linear infinite}
+.sc-stripe{width:4px;height:115%;background:repeating-linear-gradient(0deg,#e7e7e7 0 9px,#e64c5d 9px 18px);transform:translateY(-5%) skewX(-10deg)!important}
+.sc-car{width:17px;height:32px;background:linear-gradient(90deg,#7f1d1d,#ff747d,#be123c);border-radius:8px 8px 4px 4px;border:2px solid #fecaca77;box-shadow:-6px 6px #101828,6px 6px #101828,-6px -6px #101828,6px -6px #101828;animation:sceneCar 2s ease-in-out infinite}
+.sc-light{width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 7px #ef4444;animation:sceneTwinkle 2.7s var(--d) ease-in-out infinite}
+.sc-slab,.sc-moving-slab{width:46px;height:9px;border-radius:2px;background:linear-gradient(175deg,#e8edffb0,#6487c2d0);border:1px solid #cecfff66;box-shadow:0 3px #142c50}
+.sc-moving-slab{background:#7dd3fcc7;animation:sceneSlide 2.4s ease-in-out infinite}
+.sc-simon{width:31px;height:27px;border-radius:9px;background:color-mix(in srgb,var(--c) 44%,#0b1429);border:1px solid var(--c);box-shadow:inset 0 1px #fff4;animation:sceneSimon 3s var(--d) infinite}
+.sc-court,.sc-pitch{width:65%;height:33%;border-top:1px solid #d5faff80;background:repeating-linear-gradient(90deg,#124a413b 0 17px,#34836c3b 17px 34px);border-radius:50% 50% 0 0}
+.sc-backboard{width:30px;height:21px;border:2px solid #dae8ff99;background:#aac5ef54;border-radius:3px}
+.sc-hoop{width:25px;height:8px;border:2px solid #ff9a55;border-radius:50%;z-index:1}
+.sc-net{width:19px;height:21px;background:repeating-linear-gradient(55deg,transparent 0 4px,#c3d6e186 4px 5px),repeating-linear-gradient(-55deg,transparent 0 4px,#c3d6e186 4px 5px);clip-path:polygon(0 0,100% 0,75% 100%,25% 100%)}
+.sc-basketball,.sc-football,.sc-bowlball,.sc-tennisball,.sc-golfball,.sc-pongball{border-radius:50%;width:17px;height:17px;box-shadow:0 2px 5px #0006}
+.sc-basketball{background:linear-gradient(90deg,transparent 45%,#471d16 45% 53%,transparent 53%),linear-gradient(0deg,transparent 45%,#471d16 45% 53%,transparent 53%),radial-gradient(circle at 30% 20%,#ffc26a,#e97529);animation:sceneBasket 2.6s ease-in-out infinite}
+.sc-goal{width:49%;height:38%;border:2px solid #dbedffbb;background:repeating-linear-gradient(90deg,transparent 0 9px,#acbcd04d 9px 10px),repeating-linear-gradient(0deg,transparent 0 9px,#acbcd04d 9px 10px);transform:translate(-50%,0)!important}
+.sc-keeper{width:8px;height:20px;border-radius:4px;background:#fbc75b;box-shadow:-8px -1px 0 -2px #fbc75b,8px -1px 0 -2px #fbc75b;animation:sceneSlide 2.5s ease-in-out infinite}
+.sc-football{background:radial-gradient(circle at 45% 43%,#243044 0 24%,transparent 25%),radial-gradient(circle at 90% 20%,#243044 0 18%,transparent 19%),radial-gradient(circle at 13% 73%,#243044 0 19%,transparent 20%),#edeeed}
+.sc-football.kick{animation:sceneKick 2.6s infinite}
+.sc-football.juggle{animation:sceneBounce 1.3s ease-in-out infinite}
+.sc-hill{width:80%;height:36%;background:#1d6c51b0;border-radius:65% 80% 0 0;transform:translate(-50%,-20%)!important}
+.sc-hill.far{background:#2b947070;height:32%;border-radius:65% 60% 0 0}
+.sc-flag{height:36px;width:2px;background:#e6eeff}
+.sc-flag::before{content:"";position:absolute;top:0;width:17px;height:12px;background:#f97081;clip-path:polygon(0 0,100% 50%,0 100%)}
+.sc-hole{width:15px;height:5px;background:#06151b;border-radius:50%}
+.sc-golfball{width:8px;height:8px;background:#f1fff0;animation:sceneRoll 2.9s ease-in-out infinite}
+.sc-rink,.sc-tenniscourt{width:58%;height:76%;border:2px solid #86e7fc8c;border-radius:12px;background:linear-gradient(0deg,transparent 49%,#b1d9e785 49% 51%,transparent 51%),radial-gradient(circle,transparent 20%,#b6dce08c 21% 22%,transparent 23%),#12648844}
+.sc-mallet{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#b8e3ff 0 27%,#e37f84 29% 56%,#9f294c 58%);box-shadow:0 3px #130e24}
+.sc-mallet.blue{background:radial-gradient(circle,#b8e3ff 0 27%,#4ab6ee 29% 56%,#254b8e 58%)}
+.sc-puck{width:10px;height:10px;border-radius:50%;background:#e8faff;box-shadow:0 0 10px #63e4ed;animation:sceneRicochet 2.9s linear infinite}
+.sc-boot{width:29px;height:12px;clip-path:polygon(0 40%,48% 0,62% 35%,100% 45%,100% 85%,0 100%);background:#8ad6ec}
+.sc-lane{width:72%;height:84%;clip-path:polygon(32% 0,68% 0,100% 100%,0 100%);background:repeating-linear-gradient(90deg,#ddac7444 0 4px,#d2b98877 4px 5px);border-bottom:2px solid #edd8ab}
+.sc-pin{width:8px;height:22px;background:linear-gradient(0deg,#ebf3ee 0 65%,#f87171 65% 75%,#fafafa 75%);border-radius:50% 50% 30% 30%;animation:scenePin 3.4s infinite}
+.sc-bowlball{width:18px;height:18px;background:radial-gradient(circle at 35% 20%,#d1a1f4,#5a35a7);animation:sceneBowl 3.4s infinite}
+.sc-meteor{width:5px;height:33px;border-radius:50%;background:linear-gradient(0deg,#fff2af,#f97316,transparent);box-shadow:0 0 10px #fb923c55;animation:sceneMeteor 3s var(--d) linear infinite}
+.sc-meowl-dodge{width:29px;height:29px;border-radius:50%;background:url('/images/avatars/meowl.jpg') center/cover;border:1px solid #e0f2fe;box-shadow:0 0 12px #80d5ff99;animation:sceneMeowlDodge 2.8s ease-in-out infinite}
+@keyframes sceneMeowlDodge{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-150%,-50%) rotate(-12deg)}55%{transform:translate(55%,-65%) rotate(9deg)}78%{transform:translate(-20%,-50%) rotate(-5deg)}}
+.sc-tenniscourt{background:linear-gradient(90deg,transparent 48%,#e1ffe98a 48% 51%,transparent 51%),#206a4e7a;border:2px solid #ddfbe596;border-radius:3px}
+.sc-tennisnet{width:60%;height:3px;background:#c1e3cd;box-shadow:0 -4px 0 #b8dfc755}
+.sc-racket{width:17px;height:23px;border:2px solid #e0ff99;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 3px,#e4eca566 3px 4px);transform:translate(-50%,-50%) rotate(-24deg)!important}
+.sc-racket::after{content:"";position:absolute;width:3px;height:13px;background:#e5efb7;left:5px;top:20px}
+.sc-tennisball{width:8px;height:8px;background:#e8ff7e;box-shadow:0 0 5px #edff77;animation:sceneTennis 2s ease-in-out infinite}
+.sc-target{width:45px;height:45px;border-radius:50%;background:radial-gradient(circle,#fff095 0 12%,#eab308 13% 24%,#f87171 25% 40%,#2563eb 41% 56%,#d4e4ff 57% 69%,#283b5d 70%);border:1px solid #f0f8ff66;box-shadow:5px 2px #14283b}
+.sc-arrow{width:35px;height:2px;background:#f8e6db;animation:sceneArrow 2.5s ease-out infinite}
+.sc-arrow::after{content:"";position:absolute;right:-4px;top:-3px;border-left:7px solid #fbedbc;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.sc-bow{width:12px;height:39px;border:2px solid #e8ba81;border-left:0;border-radius:0 70% 70% 0;transform:translate(-50%,-50%)!important}
+.sc-clay{width:19px;height:8px;border-radius:50%;background:#fbad69;border:1px solid #fed7aa;animation:sceneBasket 2.8s infinite}
+.sc-tree{width:22px;height:45px;background:#163e40;clip-path:polygon(50% 0,85% 43%,71% 43%,100% 85%,58% 85%,58% 100%,42% 100%,42% 85%,0 85%,29% 43%,15% 43%)}
+.sc-scope{width:45px;height:45px;border:1px solid #e4f9bd9e;border-radius:50%;background:linear-gradient(90deg,transparent 49%,#f2ffd69e 49% 51%,transparent 51%),linear-gradient(0deg,transparent 49%,#f2ffd69e 49% 51%,transparent 51%);animation:sceneSlide 4s ease-in-out infinite}
+.sc-brick{width:24px;height:15px;border-radius:4px;background:linear-gradient(160deg,#9de6fbb0,#2671a9aa);border:1px solid #a7e7ff99;box-shadow:0 3px #15344e}
+.sc-brick:nth-child(2n){background:linear-gradient(160deg,#e1a3ffb0,#8447b7aa);border-color:#e7adff99}
+.sc-pongball{width:7px;height:7px;background:#efffff;box-shadow:0 0 9px #67e8f9;animation:sceneRicochet 2.3s linear infinite}
+.sc-paddle{width:35px;height:5px;background:#9bdfff;border-radius:3px;animation:sceneSlide 2.3s ease-in-out infinite}
+.sc-ring{width:59%;height:56%;background:repeating-linear-gradient(0deg,transparent 0 13px,#eaaaad66 13px 15px);border-inline:3px solid #dbeafe88;transform:translate(-50%,-50%) skewY(-6deg)!important}
+.sc-glove{width:28px;height:24px;background:radial-gradient(circle at 29% 28%,#ffb2b1,#b93248);border:1px solid #fba6a2;border-radius:45% 55% 40% 40%;box-shadow:0 5px #632139;animation:sceneJab 1.7s infinite}
+.sc-glove.other{background:radial-gradient(circle at 30% 30%,#92bcfc,#2756a7);border-color:#a5c5ee;box-shadow:0 5px #1e396c;animation-delay:-.85s}
+.sc-glass{width:23px;height:14px;transform:translate(-50%,-50%) perspective(65px) rotateX(28deg)!important;background:linear-gradient(150deg,#b3fef488,#226c8db0);border:1px solid #96f2eaaa;border-radius:3px;box-shadow:0 3px #11334b;animation:sceneSimon 3s infinite;--c:#55f4d0;--d:-1s}
+.sc-glass:nth-child(2n){--d:-2s}
+@keyframes sceneTwinkle{0%,100%{opacity:.38}50%{opacity:1}}
+@keyframes sceneFloat{0%,100%{transform:translate(-50%,-55%)}50%{transform:translate(-50%,10%)}}
+@keyframes sceneDrop{0%,10%{transform:translate(-50%,-220%);opacity:0}55%,85%{transform:translate(-50%,240%);opacity:1}100%{opacity:0;transform:translate(-50%,240%)}}
+@keyframes sceneTile{0%,100%{filter:brightness(.85)}50%{filter:brightness(1.25)}}
+@keyframes sceneRoad{to{background-position:center 24px,center}}
+@keyframes sceneCar{0%,100%{transform:translate(-95%,-50%)}50%{transform:translate(15%,-60%)}}
+@keyframes sceneSlide{0%,100%{transform:translate(-90%,-50%)}50%{transform:translate(0,-50%)}}
+@keyframes sceneSimon{0%,100%,35%{filter:brightness(.78)}12%{background:var(--c);filter:brightness(1.4)}}
+@keyframes sceneBasket{0%,12%{transform:translate(-50%,-50%);opacity:1}48%{transform:translate(31px,-55px)}70%{transform:translate(50px,-16px)}90%,100%{transform:translate(52px,10px);opacity:0}}
+@keyframes sceneKick{0%,18%{transform:translate(-50%,-50%);opacity:1}75%{transform:translate(39px,-47px) scale(.5)}100%{opacity:0;transform:translate(39px,-47px) scale(.45)}}
+@keyframes sceneRoll{0%,15%{transform:translate(-50%,-50%)}85%,100%{transform:translate(44px,-6px);opacity:.2}}
+@keyframes sceneRicochet{0%,100%{transform:translate(-50%,-50%)}24%{transform:translate(27px,-27px)}50%{transform:translate(10px,-55px)}75%{transform:translate(-16px,-25px)}}
+@keyframes sceneBounce{0%,100%{transform:translate(-50%,30px)}50%{transform:translate(-50%,-21px) rotate(110deg)}}
+@keyframes sceneBowl{0%,12%{transform:translate(-50%,-50%)}75%,100%{transform:translate(-50%,-65px) scale(.36);opacity:.2}}
+@keyframes scenePin{0%,65%,100%{transform:translate(-50%,-50%)}78%,87%{transform:translate(-130%,10%) rotate(-48deg)}}
+@keyframes sceneMeteor{0%{transform:translate(-10px,-45px) rotate(-35deg);opacity:0}18%,75%{opacity:1}100%{transform:translate(48px,140px) rotate(-35deg);opacity:0}}
+@keyframes sceneTennis{0%,100%{transform:translate(-23px,34px)}50%{transform:translate(25px,-28px)}}
+@keyframes sceneArrow{0%,25%{transform:translate(-40px,-50%);opacity:0}30%{opacity:1}70%,100%{transform:translate(48px,-50%);opacity:.6}}
+@keyframes sceneJab{0%,100%{transform:translate(-50%,-50%) rotate(-8deg)}34%{transform:translate(10px,-50%) rotate(-2deg)}65%{transform:translate(-50%,-50%) rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){.game-scene i{animation:none!important}}
+body.pref-reduce-game-fx .game-scene i,body.perf-battery-saver .game-scene i,body.perf-game-active .game-scene i{animation-play-state:paused!important}
+
+/* Keep every description readable, including the brightest artwork. */
+.game-card .game-scene::after{z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.47) 65%,rgba(0,0,0,.28));}
+.game-card .game-scene{mask-image:none}
+
+/* Small icon-coloured novelty mark, never a ribbon. */
+.game-card .game-card-icon-group{display:flex;align-items:center;gap:6px;min-width:0}
+.game-card .game-new-label{color:var(--game-accent,#5eead4);font-weight:750;font-size:.67rem;letter-spacing:.025em;white-space:nowrap;line-height:1;text-shadow:0 0 8px color-mix(in srgb,var(--game-accent,#5eead4) 45%,transparent)}
+.game-card.game-card-is-new{border-color:color-mix(in srgb,var(--game-accent,#5eead4) 60%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--game-accent,#5eead4) 17%,transparent),inset 0 0 13px color-mix(in srgb,var(--game-accent,#5eead4) 9%,transparent)}

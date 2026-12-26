@@ -1,0 +1,195 @@
+/* ==================== LAUNCHER SCREEN (ADMIN CHOICE / USER TAP-TO-START) ==================== */
+.launcher-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 82;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 25%, rgba(var(--accent-rgb, 124, 58, 237), 0.22), var(--bg) 68%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  animation: backdropIn 0.3s ease both;
+}
+.launcher-screen.closing {
+  animation: a2hsGateOut 0.28s ease forwards;
+}
+.launcher-inner {
+  width: min(390px, 100%);
+  text-align: center;
+}
+.launcher-avatar {
+  width: 136px;
+  height: 136px;
+  border-radius: 34px;
+  object-fit: cover;
+  border: 2.5px solid var(--border-accent);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.58);
+}
+.launcher-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.1rem;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+}
+.launcher-sub {
+  margin: 0 0 24px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.launcher-tap-prompt {
+  margin-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #f8fafc;
+  animation: tapPromptPulse 1.8s ease-in-out infinite;
+}
+@keyframes tapPromptPulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+/* ==================== MODE VISIBILITY (GIOCHI vs ADMIN) ==================== */
+body.mode-games .bottom-nav {
+  grid-template-columns: repeat(5, 1fr);
+}
+body.mode-admin .duels-nav-btn {
+  display: none !important;
+}
+
+/* Admin quick mode controls */
+.admin-quick-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* Keep Christmas aesthetics out of the admin panel */
+body.mode-admin .xmas-garland,
+body.mode-admin .xmas-minimal-strand,
+body.mode-admin .snow-canvas {
+  display: none !important;
+}
+body.mode-admin .friend-card::after {
+  display: none !important;
+}
+
+/* Mode visibility: games / admin */
+body.mode-games .admin-only-nav {
+  display: none !important;
+}
+body.mode-admin .games-only-nav {
+  display: none !important;
+}
+body.mode-admin .bottom-nav {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Giochi Home Stats & Recent Games */
+.games-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.gstat-box {
+  padding: 9px 10px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.gstat-label {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.gstat-box strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+.recent-games-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.recent-game-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.2s ease;
+}
+.recent-game-row:active { transform: scale(0.98); }
+.recent-game-row strong { display: block; font-size: 0.88rem; }
+.recent-game-row span { font-size: 0.72rem; color: var(--muted); }
+.recent-play-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb, 124, 58, 237), 0.26);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Live Playing badge in Cerchia */
+.live-playing {
+  background: rgba(139, 92, 246, 0.24);
+  color: #e9d5ff;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+}
+
+/* Admin Panel Lists */
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.admin-user-row, .admin-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+}
+.admin-score-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.admin-score-input {
+  width: 72px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: rgba(7, 9, 15, 0.8);
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  text-align: center;
+}
+

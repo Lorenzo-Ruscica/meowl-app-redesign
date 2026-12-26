@@ -1,0 +1,221 @@
+/* Admin Scores Collapsible Dropdown (Zero-Lag) */
+.admin-scores-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+.admin-scores-toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.admin-scores-toggle h2 {
+  font-size: 0.95rem;
+  margin: 0;
+}
+.admin-scores-chevron,
+.duel-chevron {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.admin-scores-toggle[aria-expanded="true"] .admin-scores-chevron {
+  transform: rotate(180deg);
+  color: var(--accent-soft);
+}
+.admin-scores-body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Toast */
+.toast {
+  position: fixed; bottom: calc(90px + var(--safe-bottom)); left: 50%; transform: translateX(-50%);
+  z-index: 80; padding: 10px 16px; border-radius: 999px;
+  background: var(--surface-strong); border: 1px solid var(--border-accent); color: #fff;
+  font-size: 0.81rem; font-weight: 700; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58);
+  max-width: 90vw; text-align: center;
+}
+
+/* ==================== DESKTOP / PC RESPONSIVE EXPANSION ==================== */
+/* Mobile (< 768px) rimane invariato; da PC la UI si ingrandisce ed espande di lato */
+@media (min-width: 768px) {
+  .app-shell {
+    max-width: min(1040px, 95vw);
+    padding: calc(20px + var(--safe-top)) 28px calc(116px + var(--safe-bottom));
+  }
+  .top-hud {
+    padding: 14px 20px;
+    border-radius: 24px;
+    margin-bottom: 22px;
+  }
+  .brand-mini-icon { width: 52px; height: 52px; border-radius: 16px; }
+  .brand-name { font-size: 1.32rem; }
+  .greeting-sub { font-size: 0.9rem; max-width: none; }
+  .hud-pill { height: 44px; padding: 0 15px; font-size: 0.95rem; }
+  .hdr-streak-num { font-size: 1.28rem; }
+  .pill-xmas-cd, #mode-pill { font-size: 0.74rem; padding: 4px 10px; }
+  .bottom-nav {
+    width: min(560px, calc(100% - 40px));
+    padding: 8px;
+    border-radius: 26px;
+  }
+  .nav-btn {
+    flex-direction: row;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 10px;
+    font-size: 0.78rem;
+  }
+  .games-hero { padding: 20px 24px; }
+  .games-hero-avatar { width: 78px; height: 78px; border-radius: 24px; }
+  .games-hero-copy strong { font-size: 1.2rem; }
+  .games-stats-strip { gap: 12px; margin-top: 14px; }
+  .gstat-box { padding: 12px 14px; }
+  .gstat-box strong { font-size: 1.05rem; }
+  .games-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .game-card { padding: 16px; gap: 8px; }
+  .game-card-title { font-size: 0.96rem; }
+  .game-card-desc { font-size: 0.78rem; }
+  .recent-games-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  /* Cerchia affiancata: Amici a sinistra, Chat Globale a destra */
+  #view-friends.active {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    align-items: start;
+    gap: 22px;
+  }
+  #view-friends.active .view-header { grid-column: 1 / -1; }
+  #view-friends.active .chat-messages {
+    min-height: 440px;
+    max-height: calc(100vh - 330px);
+  }
+  #view-leaderboard.active #game-lb-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #view-leaderboard.active #game-lb-list > .friend-row {
+    padding: 14px 16px;
+  }
+  #view-leaderboard.active #game-lb-list > .friend-row .friend-avatar {
+    width: 44px;
+    height: 44px;
+  }
+  #view-leaderboard.active #game-lb-list > .friend-row:first-child {
+    grid-column: 1 / -1;
+    border-color: rgba(250, 204, 21, 0.36);
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.08), rgba(15, 23, 42, 0.72));
+  }
+
+  /* Impostazioni, Duelli & Admin Panel in 2 colonne */
+  #view-settings.active,
+  #view-duels.active,
+  #view-admin.active {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+  }
+  #view-friends.active > *,
+  #view-settings.active > *,
+  #view-duels.active > *,
+  #view-admin.active > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  #view-admin .filter-row {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  #view-settings.active .view-header,
+  #view-duels.active .view-header,
+  #view-admin.active .view-header {
+    grid-column: 1 / -1;
+  }
+
+  /* Modali & Mini-giochi più grandi su PC */
+  .modal-card { width: min(500px, 92vw); padding: 22px; }
+  .game-modal-card { width: min(560px, 92vw); padding: 20px; }
+  .launcher-inner { max-width: 560px; }
+  .auth-card { width: min(460px, 92vw); padding: 28px 26px; }
+}
+
+@media (min-width: 1120px) {
+  .app-shell {
+    max-width: min(1320px, 95vw);
+    padding: calc(22px + var(--safe-top)) 36px calc(120px + var(--safe-bottom));
+  }
+  .games-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .game-modal-card { width: min(600px, 92vw); }
+}
+
+@media (min-width: 1200px) {
+  #view-friends.active #friends-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .app-shell {
+    max-width: min(1480px, 94vw);
+  }
+}
+
+/* PC con zoom <= 100% e schermo ampio: interfaccia di gioco ingrandita! */
+body.pc-big-game .game-modal-card {
+  width: min(700px, 92vw);
+  max-height: 94dvh;
+  padding: 22px 24px;
+}
+body.pc-big-game .gm-canvas {
+  width: min(460px, 56vh);
+  height: auto;
+  max-height: 70vh;
+}
+body.pc-big-game .gm-topbar {
+  font-size: 1rem;
+  padding: 10px 14px;
+}
+body.pc-big-game .gm-topbar strong {
+  font-size: 1.42rem;
+}
+body.pc-big-game .gm-hint {
+  font-size: 0.84rem;
+}
+
+
+@media(min-width:900px){
+  #view-duels.active{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+  #view-duels.active .section-card{padding:clamp(18px,2vw,32px);min-height:clamp(135px,21vh,210px)}
+  #view-duels.active .view-header + .duel-card{grid-column:1 / -1}
+  #view-duels.active .duel-row{padding:clamp(10px,1vw,18px);min-height:64px}
+  #view-duels.active .duel-mini-av{width:clamp(42px,4vw,58px);height:clamp(42px,4vw,58px)}
+  #view-duels.active .duel-row-title{font-size:clamp(1rem,1.3vw,1.2rem)}
+  #view-duels.active .duel-row-sub{font-size:clamp(.85rem,1vw,1rem)}
+  #view-duels.active .view-header h1{font-size:clamp(1.65rem,2.1vw,2.2rem)}
+  .app-shell:has(#view-duels.active){max-width:min(1700px,97vw)}
+}

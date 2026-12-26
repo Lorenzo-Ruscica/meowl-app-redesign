@@ -1,0 +1,102 @@
+/* Light Liquid Glass Theme: airy, translucent optical glass without milky haze or heavy blur */
+body.theme-liquid-glass {
+  --bg: #050815;
+}
+
+body.theme-liquid-glass .glass-card {
+  background: linear-gradient(
+    155deg,
+    rgba(200, 222, 255, 0.08) 0%,
+    rgba(10, 16, 36, 0.42) 55%,
+    rgba(175, 204, 255, 0.05) 100%
+  );
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  border: 1px solid rgba(180, 208, 255, 0.22);
+  border-top-color: rgba(232, 242, 255, 0.36);
+  box-shadow:
+    0 12px 32px rgba(2, 4, 14, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+body.theme-liquid-glass .top-hud-bg,
+body.theme-liquid-glass .bottom-nav {
+  background: linear-gradient(
+    155deg,
+    rgba(205, 226, 255, 0.10) 0%,
+    rgba(10, 16, 36, 0.48) 60%,
+    rgba(180, 208, 255, 0.06) 100%
+  );
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  border: 1px solid rgba(185, 212, 255, 0.24);
+  border-top-color: rgba(235, 244, 255, 0.38);
+  box-shadow:
+    0 12px 30px rgba(2, 4, 14, 0.40),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Modals, popovers & menus stay slightly denser for crisp readability */
+body.theme-liquid-glass .modal-card,
+body.theme-liquid-glass .mselect-menu,
+body.theme-liquid-glass .chat-mention-menu,
+body.theme-liquid-glass .profile-popover {
+  background: linear-gradient(
+    155deg,
+    rgba(24, 34, 66, 0.78) 0%,
+    rgba(10, 15, 34, 0.84) 100%
+  ) !important;
+  backdrop-filter: blur(22px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+  border: 1px solid rgba(190, 216, 255, 0.26) !important;
+  border-top-color: rgba(235, 244, 255, 0.40) !important;
+  box-shadow:
+    0 16px 42px rgba(2, 4, 14, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Nested cards: crisp light glass tint WITHOUT nested backdrop-filter (smooth 120fps) */
+body.theme-liquid-glass .game-card,
+body.theme-liquid-glass .friend-card,
+body.theme-liquid-glass .schedule-row,
+body.theme-liquid-glass .duel-row,
+body.theme-liquid-glass .pinned-game-hero,
+body.theme-liquid-glass .recent-game-row,
+body.theme-liquid-glass .avatar-option,
+body.theme-liquid-glass .color-option,
+body.theme-liquid-glass .ob-fav-opt,
+body.theme-liquid-glass .cl-entry {
+  background: linear-gradient(155deg, rgba(190, 214, 255, 0.06), rgba(10, 16, 36, 0.36));
+  border-color: rgba(175, 204, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+body.theme-liquid-glass .game-card:not(.game-card-oos):hover {
+  background: linear-gradient(155deg, rgba(24, 35, 72, 0.78), rgba(10, 16, 36, 0.84));
+  border-color: rgba(var(--accent-rgb, 255, 72, 126), 0.52);
+}
+
+body.theme-liquid-glass .friend-card:hover,
+body.theme-liquid-glass .duel-row:hover,
+body.theme-liquid-glass .pinned-game-hero:hover,
+body.theme-liquid-glass .recent-game-row:hover {
+  background: linear-gradient(155deg, rgba(205, 226, 255, 0.10), rgba(14, 22, 48, 0.48));
+  border-color: rgba(var(--accent-rgb, 255, 72, 126), 0.44);
+}
+
+/* Recessed slots & inputs in Liquid Glass */
+body.theme-liquid-glass .gstat-box,
+body.theme-liquid-glass .hud-pill,
+body.theme-liquid-glass .avatar-preview-box,
+body.theme-liquid-glass .mselect-trigger,
+body.theme-liquid-glass .top-hud > .bottom-nav {
+  background: rgba(8, 12, 28, 0.48);
+  border-color: rgba(175, 204, 255, 0.20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.theme-liquid-glass .nav-btn.active {
+  background: rgba(var(--focus-rgb, 34, 230, 255), 0.12);
+  border-color: rgba(var(--focus-rgb, 34, 230, 255), 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}

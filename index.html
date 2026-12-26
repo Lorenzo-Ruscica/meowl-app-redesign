@@ -1,0 +1,1044 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#060816" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Meowl" />
+  <title>Meowl</title>
+  <meta name="description" content="Mini-giochi, classifiche e chat degli Amici con Meowl." />
+  <meta property="og:title" content="Meowl" />
+  <meta property="og:site_name" content="Meowl" />
+  <meta property="og:description" content="Mini-giochi, classifiche e chat degli Amici con Meowl." />
+  <meta property="og:image" content="https://meowl-app-delta.vercel.app/images/avatars/meowl.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/images/avatars/meowl.jpg" />
+  <link rel="icon" type="image/jpeg" href="/images/avatars/meowl.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Rubik:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/games.css" />
+  <link rel="stylesheet" href="/game-scenes.css" />
+  <link rel="stylesheet" href="/css/themes/space-glass.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+<section id="launcher-screen" class="launcher-screen hidden" aria-label="Avvio Meowl">
+    <div class="launcher-inner">
+      <div class="auth-avatar-wrap" style="margin-bottom:14px;">
+        <div class="auth-avatar-aura"></div>
+        <img id="launcher-avatar" src="/images/avatars/meowl.jpg" alt="Meowl" class="launcher-avatar auth-avatar-anim" />
+      </div>
+      <h1 class="launcher-title">Meowl</h1>
+      <p id="launcher-sub" class="launcher-sub hidden"></p>
+      
+      <div id="launcher-tap-prompt" class="launcher-tap-prompt hidden">
+        <span id="launcher-tap-text">Tocca per iniziare</span>
+      </div>
+    </div>
+  </section>
+
+<section id="auth-screen" class="auth-screen hidden">
+    <div class="auth-card glass-card">
+      <div class="auth-avatar-wrap">
+        <div class="auth-avatar-aura"></div>
+        <img id="auth-meowl-img" src="/images/avatars/meowl.jpg" alt="Meowl" class="auth-avatar auth-avatar-anim" />
+      </div>
+      <h1 class="brand-title">Meowl</h1>
+      <div id="auth-speech" class="auth-speech-bubble">
+        Accedi con il tuo username e password.
+      </div>
+      <div class="auth-mode-tabs">
+        <button type="button" id="btn-auth-mode-login" class="auth-tab active">Accedi</button>
+        <button type="button" id="btn-auth-mode-signup" class="auth-tab">Registrati</button>
+      </div>
+      <form id="auth-form" class="auth-form" novalidate>
+        <label class="auth-field">
+          <span>Username</span>
+          <input id="auth-username" type="text" minlength="2" maxlength="24" placeholder="Meowl" autocomplete="username" autocapitalize="none" spellcheck="false" />
+        </label>
+        <label class="auth-field">
+          <span>Password</span>
+          <input id="auth-password" type="password" minlength="6" placeholder="Meowl12" autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">Accedi</button>
+      </form>
+      <p id="auth-feedback" class="auth-feedback"></p>
+    </div>
+  </section>
+
+<div id="app-shell" class="app-shell hidden">
+    
+    <header class="top-hud">
+      <div class="top-hud-bg" aria-hidden="true"></div>
+      <div class="brand-cluster">
+        <button id="btn-top-profile" type="button" class="hdr-brand-btn" title="Account" aria-label="Apri menu account">
+          <span class="brand-name">Meowl</span>
+          <span id="mode-pill" class="pill pill-demo">DEMO</span>
+          <svg class="hdr-brand-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <span id="xmas-countdown-pill" class="pill pill-xmas-cd" title="Countdown a Capodanno">
+          <svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l4 4m6 6 4 4M19 5l-4 4m-6 6-4 4"/><circle cx="12" cy="12" r="2"/></svg>
+          <span id="xmas-cd-text">--g</span>
+        </span>
+      </div>
+
+      <nav class="bottom-nav" id="bottom-nav" aria-label="Navigazione principale">
+        <button class="nav-btn games-only-nav active" data-view="games">
+          <svg class="nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+          <span>Giochi</span>
+        </button>
+        <button class="nav-btn" data-view="friends">
+          <span class="nav-ico-wrap">
+            <svg class="nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span id="friends-nav-badge" class="notif-badge hidden"></span>
+          </span>
+          <span>Amici</span>
+        </button>
+        <button class="nav-btn duels-nav-btn" data-view="duels">
+          <span class="nav-ico-wrap">
+            <svg class="nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" x2="9" y1="14" y2="18"/><line x1="7" x2="4" y1="17" y2="20"/><line x1="3" x2="5" y1="19" y2="21"/></svg>
+            <span id="duel-nav-badge" class="notif-badge hidden"></span>
+          </span>
+          <span>Duelli</span>
+        </button>
+        <button class="nav-btn lb-nav-btn" data-view="leaderboard">
+          <svg class="nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          <span>Classifica</span>
+        </button>
+        <button class="nav-btn" data-view="settings">
+          <svg class="nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Impostazioni</span>
+        </button>
+      </nav>
+
+<div id="profile-popover" class="profile-popover glass-card hidden" role="dialog" aria-label="Account">
+        <div class="pp-head">
+          <img id="pp-avatar" src="/images/avatars/meowl.jpg" alt="Avatar" class="pp-avatar" />
+          <div class="pp-info">
+            <strong id="pp-display-name">Tu</strong>
+            <span id="pp-username" class="pp-username">@utente</span>
+          </div>
+        </div>
+        <button id="btn-logout-or-reset" type="button" class="btn btn-danger btn-full btn-sm" style="margin-top:8px;">Esci</button>
+      </div>
+
+      <div class="stats-cluster">
+        <div id="hdr-arcade-chip" class="hud-pill chip-arcade" title="Punteggio totale Arcade">
+          <svg class="ico ico-gold" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span id="hdr-arcade-score">0 pt</span>
+        </div>
+        <div id="hdr-streak-chip" class="hud-pill chip-streak streak-unlit" role="button" tabindex="0" title="Dettagli della tua serie" aria-label="Apri dettagli della tua serie">
+          <svg class="ico streak-fire-ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          <span id="hdr-streak" class="hdr-streak-num">1</span>
+        </div>
+      </div>
+    </header>
+
+<main class="main-content">
+      
+      <section id="view-games" class="view active">
+        <aside class="home-rail">
+          <div class="glass-card hero-card games-hero">
+            <div class="games-hero-row">
+              <img id="games-avatar-img" src="/images/avatars/meowl.jpg" alt="Avatar" class="games-hero-avatar" />
+              <div class="games-hero-copy">
+                <div class="hero-name-line">
+                  <strong id="games-player-name">Tu</strong>
+                  <span class="status-badge">
+                    <span class="status-dot"></span>
+                    <span id="games-username-pill">@utente</span>
+                  </span>
+                </div>
+                <p id="games-char-quote" class="meowl-quote">“Scegli un gioco.”</p>
+              </div>
+            </div>
+            <div class="games-stats-strip">
+              <div class="gstat-box">
+                <span class="gstat-label">Punti</span>
+                <strong id="games-total-score">0 pt</strong>
+              </div>
+              <div class="gstat-box">
+                <span class="gstat-label">Giocati</span>
+                <strong id="games-played-count">0 / 20</strong>
+              </div>
+              <div class="gstat-box">
+                <span class="gstat-label">Serie</span>
+                <strong id="games-streak-val">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="push-optin-banner" class="glass-card section-card hidden" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;">
+            <div style="flex:1;min-width:140px;">
+              <strong style="font-size:0.86rem;display:block;">Promemoria serie</strong>
+              <span class="muted-tiny">12:00 e 23:00</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button id="btn-push-optin-yes" type="button" class="btn btn-primary btn-sm">Attiva</button>
+              <button id="btn-push-optin-no" type="button" class="btn btn-ghost btn-sm">Dopo</button>
+            </div>
+          </div>
+
+          <div id="pinned-game-card" class="glass-card section-card pinned-game-card hidden">
+            <div class="section-header">
+              <h2 class="title-with-ico">
+                <svg class="ico ico-gold" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>Preferito</span>
+              </h2>
+            </div>
+            <div id="pinned-game-slot"></div>
+          </div>
+
+          <div id="recent-games-card" class="glass-card section-card hidden">
+            <div class="section-header">
+              <h2>Recenti</h2>
+            </div>
+            <div id="recent-games-list" class="recent-games-list"></div>
+          </div>
+        </aside>
+
+        <div class="home-stage">
+          <div class="glass-card section-card games-catalog-card">
+            <div class="section-header games-catalog-head">
+              <h2>Giochi</h2>
+              <div id="games-cat-tabs" class="filter-row">
+                <button type="button" class="filter-pill active" data-games-cat="all">Tutti</button>
+                <button type="button" class="filter-pill" data-games-cat="arcade">Arcade</button>
+                <button type="button" class="filter-pill" data-games-cat="sports">Sports</button>
+                <button type="button" class="filter-pill" data-games-cat="simulation">Simulazione</button>
+              </div>
+            </div>
+            <div id="games-grid" class="games-grid"></div>
+          </div>
+        </div>
+      </section>
+
+<section id="view-friends" class="view">
+        <div class="view-header">
+          <div>
+            <h1>Amici</h1>
+          </div>
+          <button id="btn-refresh-friends" class="btn btn-ghost btn-sm">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <span>Aggiorna</span>
+          </button>
+        </div>
+
+        <div id="friends-list" class="friends-list"></div>
+
+<div class="glass-card section-card chat-card">
+          <div class="section-header">
+            <h2 class="title-with-ico chat-title-wrap">
+              <svg class="ico ico-green" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+              <span class="chat-title-label">
+                Chat
+                <span id="chat-mention-badge" class="notif-badge notif-badge-inline hidden"></span>
+              </span>
+            </h2>
+          </div>
+          <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+          <div id="chat-mute-banner" class="chat-mute-banner hidden"></div>
+          <div id="chat-mention-menu" class="chat-mention-menu hidden" role="listbox" aria-label="Menziona un amico"></div>
+          <form id="chat-form" class="chat-form" novalidate>
+            <input id="chat-input" type="text" maxlength="320" placeholder="Scrivi un messaggio..." autocomplete="off" />
+            <button id="chat-send-btn" type="submit" class="btn btn-primary btn-sm" aria-label="Invia messaggio">Invia</button>
+          </form>
+        </div>
+      </section>
+
+<section id="view-duels" class="view">
+        <div class="view-header">
+          <div>
+            <h1>Duelli</h1>
+          </div>
+          <button id="btn-refresh-duels" class="btn btn-ghost btn-sm" type="button">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <span>Aggiorna</span>
+          </button>
+        </div>
+
+<div class="glass-card section-card duel-card">
+          <div class="section-header" style="margin-bottom:8px;">
+            <h2 class="title-with-ico">
+              <svg class="ico ico-violet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/></svg>
+              <span>Sfida</span>
+            </h2>
+            <div class="duel-game-picker">
+              <select id="duel-game-select" class="modern-select" data-game-icons="1" aria-label="Scegli il gioco per il duello">
+                <option value="blockblast" selected>Block Blast</option>
+                <option value="flappy">Flappy Avatar</option>
+                <option value="2048">2048 Glass</option>
+                <option value="f1">Riflessi F1</option>
+                <option value="stack">Stack Tower</option>
+                <option value="simon">Simon Glow</option>
+                <option value="basket">Basket Flick</option>
+                <option value="penalty">Rigori Pro</option>
+                <option value="golf">Mini-Golf Neon</option>
+                <option value="hockey">Air Hockey</option>
+                <option value="juggle">Palleggi Calcio</option>
+                <option value="dodge">Meteor Dodge</option>
+                <option value="tennis">Tennis Smash</option>
+                <option value="archery">Tiro con l'Arco</option>
+                <option value="skeet">Tiro al Piattello</option>
+                <option value="hunter">Caccia Wild</option>
+                <option value="pong">Pong</option>
+                <option value="boxing">Boxing Reflex</option>
+              </select>
+            </div>
+          </div>
+          <div id="duel-opponents-list" class="duel-list"></div>
+        </div>
+
+<div class="glass-card section-card duel-card">
+          <div class="section-header" style="margin-bottom:8px;">
+            <h2 class="title-with-ico">
+              <svg class="ico ico-amber" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span>Richieste</span>
+            </h2>
+            <span id="duel-pending-pill" class="pill pill-gold">0</span>
+          </div>
+          <div id="duel-requests-list" class="duel-list"></div>
+          <button id="btn-duel-requests-more" type="button" class="duel-more-btn hidden" aria-expanded="false">
+            <span id="duel-requests-more-label">Mostra altre</span>
+            <svg class="ico duel-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="duel-requests-extra" class="duel-list hidden" style="margin-top:6px;"></div>
+        </div>
+
+<div class="glass-card section-card duel-card">
+          <div class="section-header" style="margin-bottom:8px;">
+            <h2 class="title-with-ico">
+              <svg class="ico ico-gold" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              <span>Storico</span>
+            </h2>
+            <span id="duel-wins-pill" class="pill pill-live">0V · 0S</span>
+          </div>
+          <div id="duel-wins-list" class="duel-list"></div>
+          <button id="btn-duel-wins-more" type="button" class="duel-more-btn hidden" aria-expanded="false">
+            <span id="duel-wins-more-label">Mostra altre</span>
+            <svg class="ico duel-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="duel-wins-extra" class="duel-list hidden" style="margin-top:6px;"></div>
+        </div>
+      </section>
+
+<section id="view-leaderboard" class="view">
+        <div class="view-header">
+          <div>
+            <h1>Classifica</h1>
+          </div>
+          <button id="btn-refresh-leaderboard" class="btn btn-ghost btn-sm" type="button">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <span>Aggiorna</span>
+          </button>
+        </div>
+
+        <div class="glass-card section-card">
+          <div class="section-header">
+            <h2 class="title-with-ico">
+              <svg class="ico ico-gold" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              <span>Record</span>
+            </h2>
+            <span id="lb-game-pill" class="pill pill-violet hidden">Block Blast</span>
+          </div>
+          <select id="lb-game-tabs" class="lb-game-select modern-select" data-game-icons="1" aria-label="Seleziona il gioco della classifica"></select>
+          <div id="game-lb-list" class="friends-list"></div>
+        </div>
+      </section>
+
+<section id="view-settings" class="view">
+        <div class="view-header">
+          <div>
+            <h1>Impostazioni</h1>
+          </div>
+        </div>
+
+<div class="glass-card section-card holiday-pref-card">
+          <div class="section-header">
+            <h2 class="title-with-ico">
+              <svg class="ico ico-gold" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l4 4m6 6 4 4M19 5l-4 4m-6 6-4 4"/><circle cx="12" cy="12" r="2"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>
+              <span>Aspetto</span>
+            </h2>
+            <span id="christmas-pill" class="pill pill-gold hidden">Standard</span>
+          </div>
+          <div style="margin-bottom:12px;">
+            <div class="schedule-name" style="margin-bottom:8px;">Accento</div>
+            <div id="settings-color-grid" class="color-swatch-row"></div>
+          </div>
+          <div class="schedule-row" style="margin-bottom:8px;">
+            <div class="schedule-name">Liquid Glass</div>
+            <button id="btn-toggle-liquid" class="switch-btn" type="button">OFF</button>
+          </div>
+          <div class="schedule-row">
+            <div class="schedule-name">Tema Natale</div>
+            <button id="btn-toggle-christmas" class="switch-btn on" type="button">ON</button>
+          </div>
+          <div id="xmas-minimal-subrow" class="schedule-row sub-setting-row">
+            <div class="schedule-name">Luci minimal</div>
+            <button id="btn-toggle-xmas-minimal" class="switch-btn" type="button">OFF</button>
+          </div>
+          <div class="schedule-row" style="margin-top:8px;">
+            <div class="schedule-name">Tema Capodanno</div>
+            <button id="btn-toggle-newyear" type="button" class="switch-btn">OFF</button>
+          </div>
+        </div>
+
+<div class="glass-card section-card">
+          <div class="section-header">
+            <h2>Preferenze</h2>
+          </div>
+          <div class="schedule-row" style="margin-bottom:8px;">
+            <div class="schedule-name">Suoni</div>
+            <button id="btn-toggle-sfx" class="switch-btn on" type="button">ON</button>
+          </div>
+          <div class="schedule-row" style="margin-bottom:8px;">
+            <div class="schedule-name">Dialoghi avatar</div>
+            <button id="btn-toggle-cheers" class="switch-btn" type="button">OFF</button>
+          </div>
+          <div class="schedule-row" style="margin-bottom:8px;">
+            <div class="schedule-name">Riduci animazioni</div>
+            <button id="btn-toggle-reduce-fx" class="switch-btn" type="button">OFF</button>
+          </div>
+          <div class="schedule-row" style="margin-bottom:8px;">
+            <div class="schedule-name">Conferma uscita</div>
+            <button id="btn-toggle-confirm-exit" class="switch-btn" type="button">OFF</button>
+          </div>
+          <div class="schedule-row">
+            <div class="schedule-name">Vibrazione</div>
+            <button id="btn-toggle-haptics" class="switch-btn on" type="button">ON</button>
+          </div>
+        </div>
+
+<div class="glass-card section-card">
+          <div class="section-header">
+            <h2 class="title-with-ico">
+              <svg class="ico ico-gold" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span>Notifiche</span>
+            </h2>
+          </div>
+          <div class="schedule-row">
+            <div>
+              <div class="schedule-name">Promemoria serie</div>
+              <div class="schedule-time">12:00 · 23:00</div>
+            </div>
+            <button id="btn-toggle-push" class="switch-btn" type="button">OFF</button>
+          </div>
+          <div id="push-prefs-box" class="hidden" style="margin-top:8px;">
+            <div class="schedule-row sub-setting-row" style="margin-bottom:8px;">
+              <div class="schedule-name">Promemoria 12:00</div>
+              <button id="btn-toggle-push-noon" class="switch-btn on" type="button">ON</button>
+            </div>
+            <div class="schedule-row sub-setting-row" style="margin-bottom:10px;">
+              <div class="schedule-name">Avviso 23:00</div>
+              <button id="btn-toggle-push-urgent" class="switch-btn on" type="button">ON</button>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button id="btn-test-push-noon" type="button" class="btn btn-ghost btn-sm" style="flex:1;">Test 12:00</button>
+              <button id="btn-test-push-urgent" type="button" class="btn btn-danger btn-sm" style="flex:1;">Test 23:00</button>
+            </div>
+          </div>
+          <p id="push-status-note" class="muted-tiny" style="margin-top:8px;"></p>
+        </div>
+
+<div class="glass-card section-card title-shop-card">
+          <div class="section-header" style="margin-bottom:10px;">
+            <h2 class="title-with-ico">
+              <svg class="ico ico-gold" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+              <span>Titoli</span>
+            </h2>
+          </div>
+          <button id="btn-open-title-shop" type="button" class="btn btn-amber btn-full title-shop-btn">
+            Apri negozio
+          </button>
+        </div>
+
+<div class="glass-card section-card">
+          <div class="section-header">
+            <h2>Profilo</h2>
+          </div>
+          <form id="quick-profile-form" class="inline-form" style="margin-top:0;" novalidate>
+            <input id="quick-name-input" type="text" maxlength="24" placeholder="Nome" />
+            <button type="submit" class="btn btn-primary btn-sm">Salva</button>
+          </form>
+          <div class="settings-footer-actions" style="display:flex;flex-direction:column;gap:8px;">
+            <button id="btn-settings-change-avatar" type="button" class="btn btn-ghost btn-full">Cambia avatar</button>
+            <button id="btn-rerun-onboarding" type="button" class="btn btn-danger btn-full">Rifai onboarding</button>
+          </div>
+        </div>
+
+        <div class="settings-changelog-foot">
+          <button id="btn-open-changelog" type="button" class="settings-changelog-link">Meowl v1.0.20 · Changelog</button>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+<div id="announcement-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Annuncio Globale">
+    <div class="modal-card glass-card intervention-card announcement-card">
+      <div class="auth-avatar-wrap" style="margin-bottom:8px;">
+        <div class="auth-avatar-aura"></div>
+        <img id="ann-modal-avatar" src="/images/avatars/meowl.jpg" alt="Avviso" class="int-avatar auth-avatar-anim" style="margin-bottom:0;" />
+      </div>
+      <span class="pill pill-gold" id="ann-modal-meta">Avviso</span>
+      <h2 id="ann-modal-title" style="margin:8px 0 8px;">Avviso</h2>
+      <div id="ann-modal-body" class="auth-speech-bubble" style="width:100%;"></div>
+      <button id="btn-close-announcement" type="button" class="btn btn-primary btn-full">Ho capito!</button>
+    </div>
+  </div>
+
+<div id="xmas-welcome-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Tema Capodanno">
+    <div class="modal-card glass-card intervention-card">
+      <div class="auth-avatar-wrap" style="margin-bottom:8px;">
+        <div class="auth-avatar-aura"></div>
+        <img id="xw-avatar" src="/images/avatars/meowl.jpg" alt="Meowl" class="int-avatar auth-avatar-anim" style="margin-bottom:0;" />
+      </div>
+      <span class="pill pill-xmas">Speciale Capodanno</span>
+      <h2 style="margin:8px 0 6px;">Tema Capodanno</h2>
+      <p class="int-message" style="margin-bottom:16px;">Attivare gli effetti di Capodanno?</p>
+      <div class="int-actions">
+        <button id="btn-xw-yes" type="button" class="btn btn-primary btn-full">Attiva</button>
+        <button id="btn-xw-no" type="button" class="btn btn-ghost btn-full">Non ora</button>
+      </div>
+    </div>
+  </div>
+
+<div id="streak-fire-modal" class="sf-fullscreen hidden" role="dialog" aria-modal="true" aria-label="Ravviva la tua serie">
+    <div class="sf-bg-glow" aria-hidden="true"></div>
+    <div class="streak-fire-card sf-fs-inner sl-fs-inner">
+      <span id="sf-pill" class="update-fs-kicker sf-top-kicker">Prima partita di oggi!</span>
+
+      <div class="sf-scene sf-scene-fs sl-scene">
+        <div class="sf-avatar-wrap">
+          <img id="sf-avatar-img" src="/images/avatars/meowl.jpg" alt="Avatar" class="sf-avatar sf-avatar-fs" />
+          <span class="sf-clap-badge" aria-hidden="true">
+            <svg class="sf-clap-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g class="sf-clap-burst" stroke="#fef08a" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="3" x2="18" y2="7.5" />
+                <line x1="10.5" y1="6.5" x2="13.2" y2="9.8" />
+                <line x1="25.5" y1="6.5" x2="22.8" y2="9.8" />
+              </g>
+              <g class="sf-hand-l">
+                <path d="M16.5 29 C12.5 29 9.5 26 9.2 21.8 L8.7 15.6 C8.6 14.3 9.9 13.7 10.8 14.5 L12.2 15.8 L11.8 11.4 C11.7 10 13.3 9.5 14.1 10.7 L16.2 14 L16.1 11.9 C16 10.6 17.6 10.3 18.2 11.5 L19.6 18.5 C20.2 23 19.6 29 16.5 29 Z" fill="#fbbf24" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round" />
+              </g>
+              <g class="sf-hand-r">
+                <path d="M19.5 29 C23.5 29 26.5 26 26.8 21.8 L27.3 15.6 C27.4 14.3 26.1 13.7 25.2 14.5 L23.8 15.8 L24.2 11.4 C24.3 10 22.7 9.5 21.9 10.7 L19.8 14 L19.9 11.9 C20 10.6 18.4 10.3 17.8 11.5 L16.4 18.5 C15.8 23 16.4 29 19.5 29 Z" fill="#fde68a" stroke="#92400e" stroke-width="1.2" stroke-linejoin="round" />
+              </g>
+            </svg>
+          </span>
+        </div>
+
+        <button id="btn-ignite-fire" type="button" class="sf-fire-btn sf-fire-btn-fs unlit" aria-label="Clicca per ravvivare la tua serie">
+          <div class="sf-halo"></div>
+          
+          <svg class="sf-ring-burst-svg" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="sf-ring-burst-circle" cx="100" cy="112" r="58" fill="none" />
+            <g class="sf-impact-rays" stroke="#FFC800" stroke-linecap="round">
+              <line x1="100" y1="22" x2="100" y2="6" />
+              <line x1="164" y1="48" x2="176" y2="36" />
+              <line x1="184" y1="112" x2="198" y2="112" />
+              <line x1="164" y1="176" x2="176" y2="188" />
+              <line x1="36" y1="48" x2="24" y2="36" />
+              <line x1="16" y1="112" x2="2" y2="112" />
+              <line x1="36" y1="176" x2="24" y2="188" />
+            </g>
+          </svg>
+          
+          <div id="sf-sparks" class="sf-sparks" aria-hidden="true"></div>
+          
+          <svg class="sf-flame-svg sf-flame-svg-fs" viewBox="0 0 100 116" aria-hidden="true">
+            <defs>
+              <linearGradient id="sfOuterGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#FF4B4B" />
+                <stop offset="42%" stop-color="#FF9600" />
+                <stop offset="100%" stop-color="#FF7A00" />
+              </linearGradient>
+              <linearGradient id="sfInnerGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#FFF275" />
+                <stop offset="55%" stop-color="#FFC800" />
+                <stop offset="100%" stop-color="#FF9600" />
+              </linearGradient>
+            </defs>
+            
+            <g class="sf-flame-outer-g">
+              <path class="sf-flame-outer" d="M50 8 C58 26, 73 35, 76 54 C80 49, 85 45, 86 41 C93 56, 92 78, 82 93 C74 105, 62 110, 50 110 C34 110, 20 102, 14 87 C8 72, 12 52, 23 39 C23 47, 27 52, 31 54 C30 34, 41 21, 50 8 Z" />
+            </g>
+            
+            <g class="sf-flame-inner-g">
+              <path class="sf-flame-mid" d="M50 44 C59 56, 67 68, 66 83 C65 96, 58 104, 50 104 C42 104, 35 96, 34 83 C33 68, 41 56, 50 44 Z" />
+              <path class="sf-flame-core" d="M50 66 C55 74, 58 82, 57 90 C56 97, 53 101, 50 101 C47 101, 44 97, 43 90 C42 82, 45 74, 50 66 Z" />
+            </g>
+          </svg>
+        </button>
+      </div>
+
+<div class="sf-hero-num-wrap">
+        <div class="sf-counter-mask" aria-live="polite">
+          <div id="sf-counter-reel" class="sf-counter-reel">
+            <div id="sf-count-old" class="sf-count sf-count-fs">1</div>
+            <div id="sf-count-new" class="sf-count sf-count-fs">2</div>
+          </div>
+        </div>
+        <div id="sf-count-label" class="sf-count-label">GIORNI DI SLANCIO!</div>
+      </div>
+
+      <div id="sf-week-strip" class="sf-week-strip" aria-label="Settimana serie"></div>
+      <h2 id="sf-title" class="sf-title sf-title-fs">Tocca il fuoco per ravvivare la tua serie</h2>
+      <div id="sf-speech" class="auth-speech-bubble sf-speech-fs hidden"></div>
+      <p id="sf-sub" class="muted-small sf-sub-fs">Tocca la fiamma spenta per accendere la streak di oggi!</p>
+      <button id="btn-close-streak-fire" type="button" class="update-banner-btn sl-continue-btn hidden">Continua</button>
+    </div>
+  </div>
+
+<div id="streak-info-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="si-count-title">
+    <div class="modal-card glass-card si-card">
+      <div class="si-head">
+        <div class="si-title-group">
+          <span class="si-flame-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          </span>
+          <div>
+            <h2 id="si-count-title" class="si-count-title">0 giorni di serie</h2>
+            <span id="si-status-pill" class="si-status-pill is-unlit">Da ravvivare oggi</span>
+          </div>
+        </div>
+        <button id="btn-close-streak-info" type="button" class="icon-close" aria-label="Chiudi dettagli serie">
+          <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="si-week-strip" class="sf-week-strip si-week-strip" aria-label="Settimana serie"></div>
+
+      <div class="si-reset-row">
+        <span class="si-reset-label">Reset giornaliero tra</span>
+        <strong id="si-reset-cd" class="si-reset-cd">--h --m --s</strong>
+      </div>
+
+      <div class="si-freeze-section">
+        <div class="si-freeze-head">
+          <span class="si-freeze-title">Salva-Streak</span>
+          <button id="btn-si-freeze-help" type="button" class="si-help-btn" aria-expanded="false" aria-controls="si-freeze-tip" aria-label="Cos’è Salva-Streak?">?</button>
+        </div>
+        <p id="si-freeze-tip" class="si-freeze-tip hidden">I Salva-Streak congelano la tua serie per 1 giorno se dimentichi di giocare. Funzione in arrivo prossimamente!</p>
+        <div class="si-freeze-grid" aria-label="3 Salva-Streak congelati">
+          <div class="si-freeze-slot">
+            <svg class="si-ice-flame" viewBox="0 0 100 116" aria-hidden="true">
+              <path d="M50 8 C58 26, 73 35, 76 54 C80 49, 85 45, 86 41 C93 56, 92 78, 82 93 C74 105, 62 110, 50 110 C34 110, 20 102, 14 87 C8 72, 12 52, 23 39 C23 47, 27 52, 31 54 C30 34, 41 21, 50 8 Z" />
+              <path class="si-ice-core" d="M50 48 C58 58, 64 69, 63 82 C62 93, 56 100, 50 100 C44 100, 38 93, 37 82 C36 69, 42 58, 50 48 Z" />
+            </svg>
+            <span class="si-snow-chip" aria-hidden="true">❄</span>
+          </div>
+          <div class="si-freeze-slot">
+            <svg class="si-ice-flame" viewBox="0 0 100 116" aria-hidden="true">
+              <path d="M50 8 C58 26, 73 35, 76 54 C80 49, 85 45, 86 41 C93 56, 92 78, 82 93 C74 105, 62 110, 50 110 C34 110, 20 102, 14 87 C8 72, 12 52, 23 39 C23 47, 27 52, 31 54 C30 34, 41 21, 50 8 Z" />
+              <path class="si-ice-core" d="M50 48 C58 58, 64 69, 63 82 C62 93, 56 100, 50 100 C44 100, 38 93, 37 82 C36 69, 42 58, 50 48 Z" />
+            </svg>
+            <span class="si-snow-chip" aria-hidden="true">❄</span>
+          </div>
+          <div class="si-freeze-slot">
+            <svg class="si-ice-flame" viewBox="0 0 100 116" aria-hidden="true">
+              <path d="M50 8 C58 26, 73 35, 76 54 C80 49, 85 45, 86 41 C93 56, 92 78, 82 93 C74 105, 62 110, 50 110 C34 110, 20 102, 14 87 C8 72, 12 52, 23 39 C23 47, 27 52, 31 54 C30 34, 41 21, 50 8 Z" />
+              <path class="si-ice-core" d="M50 48 C58 58, 64 69, 63 82 C62 93, 56 100, 50 100 C44 100, 38 93, 37 82 C36 69, 42 58, 50 48 Z" />
+            </svg>
+            <span class="si-snow-chip" aria-hidden="true">❄</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div id="streak-lost-modal" class="sf-fullscreen sl-fullscreen sl-mystery hidden" role="dialog" aria-modal="true" aria-labelledby="sl-title">
+    <div class="sf-fs-inner sl-fs-inner">
+      <div class="sl-mystery-header">
+        <span class="update-fs-kicker">LA TUA SERIE</span>
+        <h2 class="update-banner-title sl-mystery-title">Scopri cos’è successo..</h2>
+      </div>
+
+      <span class="update-fs-kicker sl-kicker sl-reveal-only">SERIE SPENTA</span>
+
+      <div class="sf-scene sf-scene-fs sl-scene">
+        <div class="sl-avatar-wrap sl-reveal-only">
+          <img id="sl-avatar-img" src="/images/avatars/meowl.jpg" alt="Avatar triste" class="sf-avatar sf-avatar-fs sl-avatar-sad" />
+          <span class="sl-tear" aria-hidden="true"></span>
+        </div>
+
+        <button id="btn-reveal-streak-lost" type="button" class="sl-flame-wrap sl-flame-trigger" aria-label="Scopri cos’è successo">
+          <svg class="sl-ring-collapse" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="112" r="64" fill="none" />
+          </svg>
+          <div class="sl-smoke-group" aria-hidden="true">
+            <span class="sl-smoke s1"></span>
+            <span class="sl-smoke s2"></span>
+            <span class="sl-smoke s3"></span>
+            <span class="sl-smoke s4"></span>
+            <span class="sl-smoke s5"></span>
+          </div>
+          <svg class="sf-flame-svg sf-flame-svg-fs sl-flame-svg" viewBox="0 0 100 116" aria-hidden="true">
+            <defs>
+              <linearGradient id="slOuterGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#FF4B4B" />
+                <stop offset="42%" stop-color="#FF9600" />
+                <stop offset="100%" stop-color="#FF7A00" />
+              </linearGradient>
+              <linearGradient id="slInnerGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#FFF275" />
+                <stop offset="55%" stop-color="#FFC800" />
+                <stop offset="100%" stop-color="#FF9600" />
+              </linearGradient>
+            </defs>
+            <g class="sl-flame-outer-g">
+              <path class="sl-flame-outer" d="M50 8 C58 26, 73 35, 76 54 C80 49, 85 45, 86 41 C93 56, 92 78, 82 93 C74 105, 62 110, 50 110 C34 110, 20 102, 14 87 C8 72, 12 52, 23 39 C23 47, 27 52, 31 54 C30 34, 41 21, 50 8 Z" />
+            </g>
+            <g class="sl-flame-inner-g">
+              <path class="sl-flame-mid" d="M50 44 C59 56, 67 68, 66 83 C65 96, 58 104, 50 104 C42 104, 35 96, 34 83 C33 68, 41 56, 50 44 Z" />
+              <path class="sl-flame-core" d="M50 66 C55 74, 58 82, 57 90 C56 97, 53 101, 50 101 C47 101, 44 97, 43 90 C42 82, 45 74, 50 66 Z" />
+            </g>
+          </svg>
+          <span class="sl-mystery-q" aria-hidden="true">?</span>
+        </button>
+      </div>
+
+      <p class="sl-mystery-hint">Tocca il fuoco per scoprire</p>
+
+      <div class="sf-hero-num-wrap sl-reveal-only">
+        <div class="sf-counter-mask" aria-live="polite">
+          <div id="sl-counter-reel" class="sf-counter-reel sl-counter-reel">
+            <div id="sl-count-old" class="sf-count sf-count-fs sl-count-old">3</div>
+            <div id="sl-count-new" class="sf-count sf-count-fs sl-count-new">0</div>
+          </div>
+        </div>
+        <div class="sf-count-label sl-count-label">SERIE PERSA</div>
+      </div>
+
+      <h2 id="sl-title" class="sf-title sf-title-fs sl-reveal-only">Il fuoco si è spento</h2>
+      <p id="sl-sub" class="muted-small sf-sub-fs sl-reveal-only">Non hai ravvivato la tua serie per 2 giorni di fila. Fai una partita per riaccenderla!</p>
+      <button id="btn-close-streak-lost" type="button" class="update-banner-btn sl-continue-btn hidden">Ho capito</button>
+    </div>
+  </div>
+
+<div id="game-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card glass-card game-modal-card">
+      <div class="section-header gm-modal-header">
+        <div class="gm-title-cluster">
+          <span id="gm-game-ico" class="game-ico-badge sm" aria-hidden="true"></span>
+          <div class="gm-title-stack">
+            <h2 id="gm-title">Mini-Gioco</h2>
+            <span id="gm-game-tag" class="pill pill-demo">Arcade</span>
+          </div>
+        </div>
+        <div class="gm-header-actions">
+          <button id="btn-gm-restart" type="button" class="btn btn-ghost btn-sm gm-restart-btn" title="Ricomincia partita" aria-label="Ricomincia">
+            <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Ricomincia</span>
+          </button>
+          <button id="btn-gm-mute" type="button" class="icon-close gm-icon-btn" title="Audio on/off" aria-label="Audio">
+            <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          </button>
+          <button id="btn-close-game" type="button" class="btn btn-danger btn-sm gm-exit-btn" aria-label="Salva o esci">
+            <span>Salva / esci</span>
+            <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="gm-arena-body">
+        <aside class="gm-side-rail">
+          <div class="gm-side-card">
+            <div class="gm-side-stats">
+              <div class="gstat-box">
+                <span class="gstat-label">Record</span>
+                <strong id="gm-side-best">—</strong>
+              </div>
+              <div class="gstat-box">
+                <span class="gstat-label">Stile</span>
+                <strong id="gm-side-style">Arcade</strong>
+              </div>
+            </div>
+            <div class="gm-side-help">
+              <span class="gm-side-kicker">Come si gioca</span>
+              <p id="gm-side-hint" class="gm-side-hint"></p>
+            </div>
+            <div class="gm-side-keys">
+              <kbd>ESC</kbd><span>Pausa o uscita</span>
+            </div>
+          </div>
+
+          <div id="gm-duel-banner" class="gm-duel-banner hidden"></div>
+
+          <div id="gm-avatar-bar" class="gm-avatar-bar hidden">
+            <img id="gm-avatar-img" src="/images/avatars/meowl.jpg" alt="Avatar" class="gm-avatar-mini" />
+            <div class="gm-avatar-body">
+              <span id="gm-avatar-tone" class="gm-avatar-tone">Si parte</span>
+              <p id="gm-avatar-msg" class="gm-avatar-msg">“Buona partita!”</p>
+            </div>
+          </div>
+        </aside>
+
+        <div class="gm-stage-shell">
+          <div id="game-stage" class="game-stage"></div>
+        </div>
+
+        <aside id="gm-switch-rail" class="gm-switch-rail" aria-label="Cambia gioco">
+          <div class="gm-side-card gm-switch-card">
+            <div class="gm-switch-head">
+              <span>Cambia gioco</span>
+            </div>
+            <div id="gm-quick-games" class="gm-quick-games"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div id="gm-exit-prompt" class="gm-exit-prompt hidden" role="dialog" aria-modal="true" aria-labelledby="gm-exit-title">
+        <div class="gm-exit-sheet"><h3 id="gm-exit-title">Partita in pausa</h3><p id="gm-exit-note"></p>
+          <button type="button" id="gm-exit-resume" class="btn btn-primary btn-full pg-action">Continua</button>
+          <button type="button" id="gm-exit-save" class="btn btn-cyan btn-full pg-action">Salva ed esci</button>
+          <button type="button" id="gm-exit-finish" class="btn btn-danger btn-full pg-action gm-end-action">Termina partita</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div id="paused-session-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ps-game-title">
+    <div class="modal-card glass-card ps-card">
+      <button id="btn-ps-close" type="button" class="icon-close ps-close" aria-label="Chiudi">
+        <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div id="ps-step-choose" class="ps-step">
+        <h2 id="ps-game-title" class="ps-title">Mini-Gioco</h2>
+        <div id="ps-saved-info" class="ps-saved-info">Pausa: 0 pt</div>
+        <div class="ps-actions">
+          <button id="btn-ps-resume" type="button" class="update-banner-btn ps-primary-btn">Riprendi</button>
+          <button id="btn-ps-new" type="button" class="ps-secondary-btn">Nuova partita</button>
+        </div>
+      </div>
+      <div id="ps-step-confirm" class="ps-step hidden">
+        <h2 class="ps-title">Sovrascrivere il salvataggio?</h2>
+        <p id="ps-confirm-desc" class="ps-sub">La partita in pausa verrà eliminata.</p>
+        <div class="ps-actions">
+          <button id="btn-ps-confirm-new" type="button" class="ps-danger-btn">Nuova partita</button>
+          <button id="btn-ps-back" type="button" class="ps-secondary-btn">Indietro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div id="avatar-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card glass-card">
+      <div class="section-header">
+        <h2 id="avatar-modal-title">Avatar</h2>
+        <button id="btn-close-avatar-modal" class="icon-close" aria-label="Chiudi">
+          <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="avatar-modal-banner" class="hidden" style="margin-bottom:10px;text-align:center;">
+        <span class="pill pill-gold" style="font-size:0.72rem;padding:3px 10px;">Nuovi avatar</span>
+      </div>
+      <div id="avatar-modal-preview" class="avatar-preview-box">
+        <img id="amp-img" src="/images/avatars/meowl.jpg" alt="Avatar" class="amp-thumb" />
+        <div class="amp-body">
+          <div class="amp-head">
+            <strong id="amp-name">Meowl</strong>
+          </div>
+          <p id="amp-quote" class="amp-quote"></p>
+        </div>
+      </div>
+      <div id="avatar-grid" class="avatar-grid"></div>
+      <button id="btn-confirm-avatar" class="btn btn-primary btn-full" style="margin-top:12px;">Conferma</button>
+    </div>
+  </div>
+
+<div id="meowl-confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card glass-card intervention-card">
+      <div class="auth-avatar-wrap" style="margin-bottom:8px;">
+        <div class="auth-avatar-aura"></div>
+        <img id="mc-meowl-img" src="/images/avatars/meowl.jpg" alt="Meowl" class="int-avatar auth-avatar-anim" style="margin-bottom:0;" />
+      </div>
+      <span class="pill pill-danger" id="mc-badge">Meowl ti chiede</span>
+      <h2 id="mc-title" style="margin:8px 0 8px;">Confermi?</h2>
+      <div id="mc-message" class="auth-speech-bubble" style="width:100%;"></div>
+      <div class="int-actions">
+        <button id="btn-mc-confirm" class="btn btn-danger btn-full">Conferma</button>
+        <button id="btn-mc-cancel" class="btn btn-ghost btn-full">Annulla</button>
+      </div>
+    </div>
+  </div>
+
+<section id="onboarding-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card glass-card onboarding-card">
+      <div class="ob-progress">
+        <span id="ob-step-label" class="pill pill-violet">Step 1 di 3</span>
+        <div class="ob-dots">
+          <span class="ob-dot active" data-dot="1"></span>
+          <span class="ob-dot" data-dot="2"></span>
+          <span class="ob-dot" data-dot="3"></span>
+        </div>
+      </div>
+
+<div id="ob-step-1" class="ob-step">
+        <h2 class="ob-title" style="margin-bottom:12px;">Profilo</h2>
+        <label class="ob-label">
+          <span>Nome</span>
+          <input id="ob-name-input" type="text" maxlength="24" placeholder="Il tuo nome" />
+        </label>
+        <div id="ob-name-counter" class="ob-req-pill" style="margin-top:8px;">Minimo 2 caratteri</div>
+        <div id="ob-avatar-grid" class="avatar-grid" style="margin-top:10px;"></div>
+        <div id="ob-avatar-preview" class="avatar-preview-box">
+          <img id="obp-img" src="/images/avatars/meowl.jpg" alt="Avatar" class="amp-thumb" />
+          <div class="amp-body">
+            <div class="amp-head">
+              <strong id="obp-name">Meowl</strong>
+            </div>
+            <p id="obp-quote" class="amp-quote"></p>
+          </div>
+        </div>
+        <button id="btn-ob-next-1" class="btn btn-primary btn-full" style="margin-top:14px;" disabled>Continua</button>
+      </div>
+
+<div id="ob-step-2" class="ob-step hidden">
+        <h2 class="ob-title" style="margin-bottom:12px;">Stile</h2>
+        <div id="ob-colors-grid" class="ob-colors-grid"></div>
+        <button id="btn-ob-liquid-toggle" type="button" class="liquid-toggle-card" style="margin-top:12px;">
+          <div class="liquid-toggle-left">
+            <span class="liquid-orb-preview" aria-hidden="true"></span>
+            <div>
+              <strong>Liquid Glass</strong>
+            </div>
+          </div>
+          <span id="ob-liquid-badge" class="switch-btn">OFF</span>
+        </button>
+        <div class="ob-nav-row">
+          <button id="btn-ob-back-2" class="btn btn-ghost">Indietro</button>
+          <button id="btn-ob-next-2" class="btn btn-primary" style="flex:1;">Continua</button>
+        </div>
+      </div>
+
+<div id="ob-step-3" class="ob-step hidden">
+        <h2 class="ob-title" style="margin-bottom:12px;">Gioco preferito</h2>
+        <div id="ob-fav-game-grid" class="ob-fav-grid"></div>
+        <div class="ob-nav-row">
+          <button id="btn-ob-back-3" class="btn btn-ghost">Indietro</button>
+          <button id="btn-ob-finish" class="btn btn-success" style="flex:1;">Inizia</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<div id="push-permission-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="push-perm-title">
+    <div class="modal-card glass-card" style="text-align:center;max-width:360px;">
+      <div style="width:58px;height:58px;margin:0 auto 12px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.45);font-size:28px;">🔔</div>
+      <h2 id="push-perm-title" style="margin:0 0 6px;font-size:1.15rem;">Notifiche serie</h2>
+      <p id="push-perm-copy" class="muted-small" style="margin:0 0 16px;">Promemoria giornalieri alle 12:00 e alle 23:00.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button id="btn-push-modal-allow" type="button" class="btn btn-primary btn-full">Attiva</button>
+        <button id="btn-push-modal-later" type="button" class="btn btn-ghost btn-full btn-sm">Non ora</button>
+      </div>
+    </div>
+  </div>
+
+<section id="a2hs-gate" class="a2hs-gate hidden" role="dialog" aria-modal="true" aria-label="Aggiungi alla schermata Home">
+    <div class="a2hs-gate-card glass-card">
+      <div class="auth-avatar-wrap">
+        <div class="auth-avatar-aura"></div>
+        <img src="/images/avatars/meowl.jpg" alt="Meowl" class="auth-avatar auth-avatar-anim" />
+        <span class="a2hs-plus-badge a2hs-gate-badge">+</span>
+      </div>
+      <h2 class="a2hs-gate-title">Apri Meowl dalla Schermata Home</h2>
+      <div class="auth-speech-bubble" style="margin-bottom:14px;">
+        “Alt lì! Per usare Meowl senza distrazioni e a schermo intero devi prima aggiungerla alla Schermata Home del tuo telefono.”
+      </div>
+      <div id="a2hs-ios-steps" class="a2hs-steps">
+        <div class="a2hs-step-pill">
+          <span class="a2hs-step-n">1</span>
+          <span>Tocca</span>
+          <span class="a2hs-share-chip" aria-label="Condividi">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
+            Condividi
+          </span>
+          <span>in basso su Safari</span>
+        </div>
+        <div class="a2hs-step-pill">
+          <span class="a2hs-step-n">2</span>
+          <span>Tocca <strong>Aggiungi alla schermata Home</strong></span>
+        </div>
+        <div class="a2hs-step-pill">
+          <span class="a2hs-step-n">3</span>
+          <span>Riapri <strong>Meowl</strong> dalla nuova icona</span>
+        </div>
+      </div>
+      <button id="btn-a2hs-install" class="btn btn-primary btn-full hidden" style="margin-top:14px;">Installa App ora</button>
+      <div id="a2hs-pointer" class="a2hs-pointer" aria-hidden="true">
+        <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+      </div>
+    </div>
+  </section>
+
+<div id="title-shop-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Negozio di Titoli">
+    <div class="modal-card glass-card title-shop-modal-card">
+      <div class="shop-sparkles" aria-hidden="true">
+        <span class="shop-sp sp-1">✦</span>
+        <span class="shop-sp sp-2">★</span>
+        <span class="shop-sp sp-3">✦</span>
+        <span class="shop-sp sp-4">✧</span>
+        <span class="shop-sp sp-5">★</span>
+      </div>
+      <div class="shop-crown-wrap">
+        <div class="shop-crown-halo"></div>
+        <svg class="shop-crown-ico" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+      </div>
+      <span class="shop-coming-badge">IN ARRIVO</span>
+      <h2 class="shop-modal-title">Negozio Titoli</h2>
+      <p class="shop-modal-sub">Tag e badge personalizzati in arrivo.</p>
+      <button id="btn-close-title-shop" type="button" class="btn btn-primary btn-full" style="margin-top:14px;">Chiudi</button>
+    </div>
+  </div>
+
+<div id="changelog-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cl-modal-title">
+    <div class="modal-card glass-card cl-card">
+      <div class="cl-head">
+        <div>
+          <div class="cl-title-row">
+            <h2 id="cl-modal-title" class="cl-title">Changelog</h2>
+            <span id="cl-current-ver" class="cl-ver-pill">v1.0.6</span>
+          </div>
+        </div>
+        <button id="btn-close-changelog" type="button" class="icon-close" aria-label="Chiudi changelog">
+          <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="changelog-list" class="cl-list"></div>
+    </div>
+  </div>
+
+<div id="app-update-banner" class="update-banner hidden" role="alertdialog" aria-modal="true" aria-live="assertive" aria-labelledby="update-fs-title">
+  <div class="update-fs-inner">
+    <div class="update-av-wrap">
+      <div class="update-av-glow" aria-hidden="true"></div>
+      <img id="update-banner-avatar" src="/images/avatars/meowl.jpg" alt="Avatar" class="update-banner-avatar" />
+      <span class="update-hand-badge" aria-hidden="true">✋</span>
+    </div>
+    <h2 id="update-fs-title" class="update-banner-title">Aggiornamento disponibile</h2>
+    <p class="update-banner-sub">Ricarica per passare all’ultima versione.</p>
+    <button id="btn-app-update-reload" type="button" class="update-banner-btn">
+      <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+      <span class="update-banner-cta">Ricarica</span>
+    </button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/config.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
+

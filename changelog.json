@@ -1,0 +1,444 @@
+[
+  {
+    "version": "1.0.20",
+    "title": "Arcade Focus",
+    "items": [
+      "HUD mobile a ingombro fisso: punteggi abbreviati solo a schermo, maggiore superficie di gioco e feedback essenziale.",
+      "Pong: moltiplicatore e bonus integrati nel campo; danno ×2 e splash per 3 ondate inclusa quella di attivazione, mira per le 5 successive.",
+      "Canvas più nitidi, tipografia uniforme, interruttori Liquid Glass verdi e grigi e menu pausa rivisto.",
+      "Capodanno: bottiglie di spumante, tappi e scintille nel tema animato, sospeso durante le partite."
+    ]
+  },
+  {
+    "version": "1.0.19",
+    "title": "Midnight Glass",
+    "items": [
+      "Countdown a Capodanno (ora italiana), tema con fuochi d’artificio e temi Natale e Capodanno mutuamente esclusivi; onboarding stagionale rinnovato.",
+      "Liquid Glass più traslucido, menu Salva / esci con colori fissi e scorciatoia ESC e selezione avatar con dialogo sempre in vista.",
+      "Caccia Wild: zone di punteggio più generose; Meteor Dodge: meteoriti 40%/s, modalità Death ogni 5s, avatar animato nella scheda.",
+      "Boxing Reflex e Tiro con l’Arco: feedback arcade più compatto e direzioni di schivata animate; Palleggi Calcio: scudo, rallentamento e moltiplicatore bonus.",
+      "Glass Bridge: area più ampia, vite in cristallo e lastre cliccabili; Bowling rimosso dal catalogo senza cancellare i record storici.",
+      "Tennis Smash segue il mouse senza clic; Pong segnala Fantasma con un banner discreto; layout mobile adattivo e avatar Patrick Jane ripristinato."
+    ]
+  },
+  {
+    "version": "1.0.18",
+    "title": "Arcade Phantom",
+    "items": [
+      "Pong: rimbalzi e scie rinnovati, Fantasma per una sola ondata (10% di probabilità).",
+      "Flappy Avatar: razzo raro per attraversare 10 tubi, scudi senza duplicati e icone rinnovate.",
+      "Caccia Wild: meteo sonoro, distanze variabili, tre zone di punteggio e comandi rinnovati.",
+      "Nuovo menu Salva / esci, Glass Bridge con lastre cliccabili, animazioni Boxing Reflex e Block Blast migliorate.",
+      "Preferenze sincronizzate tra dispositivi con lo stesso account."
+    ]
+  },
+  {
+    "version": "1.0.17",
+    "title": "Arcade polish",
+    "items": [
+      "Schede giochi più leggibili, nastro rosso Novità e risoluzione Canvas aumentata.",
+      "Bowling: un solo swipe per lanciare, senza barra potenza né mira bloccata. Pong: audio secco, mira pulita e palline aggregate.",
+      "Flappy Avatar, Mini Golf e Boxing rinnovati; meteo variabile in Caccia Wild.",
+      "Dialoghi Avatar disattivati per impostazione iniziale; un solo dispositivo può giocare per account."
+    ]
+  },
+  {
+    "version": "1.0.16",
+    "title": "Arcade Cloud",
+    "items": [
+      "Salvataggi cloud per Pong, 2048 e Block Blast: riprendi da PC e telefono con lo stesso account, preservando i salvataggi locali.",
+      "Nuovi sfondi animati dettagliati per tutte le 21 schede giochi.",
+      "Air Hockey: ripristinata la fisica originale, con massimo 6 effetti sonori al secondo."
+    ]
+  },
+  {
+    "version": "1.0.15",
+    "title": "Arcade starlight",
+    "items": [
+      "Pong: cielo stellato animato e All Clear senza pannelli, con meteore e tipografia luminosa.",
+      "Glass Bridge: comandi con icone e scorciatoie da tastiera.",
+      "Pong: animazione ed evoluzione della partita si fermano quando è in pausa."
+    ]
+  },
+  {
+    "version": "1.0.14",
+    "title": "Pong progression",
+    "items": [
+      "Moltiplicatore totale +0,5% per ogni ondata superata, bonus All Clear raddoppiato ogni 75 ondate.",
+      "HP dei blocchi adattivi a ondata e numero di palline permanenti.",
+      "All Clear ridisegnato, spazio di rimbalzo alto e rimosso il potenziamento temporaneo +3 palline."
+    ]
+  },
+  {
+    "version": "1.0.13",
+    "title": "Arcade refresh",
+    "items": [
+      "Glass Bridge: nuova sfida di memoria tra pannelli di cristallo.",
+      "Pong: comandi S/R, nuovi controlli, blocchi e stato potenziamenti.",
+      "Air Hockey: fisica rivista e CPU bilanciate; Basket Flick: traiettoria assistita.",
+      "Bowling Precision: nuova corsia in prospettiva e meccanica mira/potenza.",
+      "Nuovi effetti per arco, piattello, caccia e Stack Tower; luci F1 sistemate."
+    ]
+  },
+  {
+    "version": "1.0.12",
+    "title": "Architettura modulare",
+    "items": [
+      "Tutti i 20 mini-giochi sono ora in moduli indipendenti, con audio, motore e grafica condivisi.",
+      "Separata la logica applicativa per dominio e aggiornata la cache offline.",
+      "Aggiunta una modalità di anteprima locale isolata dal database."
+    ]
+  },
+  {
+    "version": "1.0.11",
+    "title": "Pulizia struttura arcade",
+    "items": [
+      "Rimossa la vecchia modalità blocco social e il relativo endpoint; conservati i dati storici del database.",
+      "Il gioco utilizza esclusivamente la whitelist username, con record, chat, duelli e streak invariati.",
+      "Separato il modello dati arcade e corretti i riferimenti obsoleti al dialogo avatar."
+    ]
+  },
+  {
+    "version": "1.0.10",
+    "title": "Salvataggio immediato punteggi a fine partita",
+    "items": [
+      "Corretto il mancato salvataggio del punteggio in classifica sulle partite giocate consecutivamente nella stessa schermata e alla chiusura tramite X",
+      "Reso immediato il salvataggio del punteggio e l'aggiornamento della classifica nel momento esatto in cui termina la partita"
+    ]
+  },
+  {
+    "version": "1.0.9",
+    "title": "REBUILD STRUTTURALE",
+    "items": [
+      "Rebuild strutturale completo dell'architettura frontend senza modifiche al gameplay",
+      "Separati tutti i 13 mini-giochi sportivi e simulation in moduli dedicati dentro public/games/ per caricamento e manutenzione più rapidi",
+      "Separati gli stili dei mini-giochi in un foglio dedicato (public/games.css) mantenendo in styles.css i soli stili globali",
+      "Aggiornata la cache offline del Service Worker per includere tutti i nuovi moduli"
+    ]
+  },
+  {
+    "version": "1.0.8",
+    "title": "Nitidezza card giochi, impostazioni QoL e dialoghi avatar",
+    "items": [
+      "Risolto il problema di sfocatura del testo sulle card dei mini-giochi durante l'interazione su hover e tocco",
+      "Uniformate le etichette delle categorie dei giochi su Arcade, Sports e Simulation",
+      "Aggiunte nuove opzioni di qualità della vita nelle Impostazioni: riduzione animazioni nei giochi, conferma prima di uscire da una partita e feedback aptico",
+      "Arricchiti i dialoghi in-game dell'avatar con toni contestuali e transizioni più curate",
+      "Introdotte sezioni richiudibili nel pannello gestionale e controllo di visibilità della chat globale per singolo utente"
+    ]
+  },
+  {
+    "version": "1.0.7",
+    "title": "Resa nei Duelli, nuovi temi cromatici e restyling Caccia e Pong",
+    "items": [
+      "Duelli: sostituita l'opzione di rifiuto con la resa (Arrenditi), registrata nel registro battaglie con l'etichetta Arreso",
+      "Aggiunti i nuovi colori dinamici Bianco e Nero alla personalizzazione dell'interfaccia",
+      "Introdotta l'opzione Colori Statici (No Neon), disponibile sia nelle Impostazioni sia durante la configurazione iniziale",
+      "Caccia: rinnovati i modelli anatomici degli animali con cambio specie garantito a ogni colpo (Cervo Reale, Cinghiale Selvatico, Lupo Grigio, Stambecco Alpino e Alce Maestoso)",
+      "Pong: ridisegnati i blocchi con stile smussato satinato e barra integrata di integrità residua"
+    ]
+  },
+  {
+    "version": "1.0.6",
+    "title": "Parola Infinite e richiesta permessi notifiche",
+    "items": [
+      "Aggiunta la scelta di modalità su Parola del Giorno tra sfida giornaliera (disattivata se già completata oggi) e Parola Infinite con parole sempre diverse",
+      "Aggiunta la funzione gestionale per richiedere nuovamente l'attivazione delle notifiche agli utenti che non le hanno ancora abilitate"
+    ]
+  },
+  {
+    "version": "1.0.5",
+    "title": "Correzione notifiche push e ridimensionamento Simon Glow",
+    "items": [
+      "Ripristinato il corretto accesso alle sottoscrizioni delle notifiche push e migliorata la segnalazione degli errori di invio",
+      "Aggiornata l'icona predefinita delle notifiche push",
+      "Corrette le dimensioni e la centratura di Simon Glow sui dispositivi mobili"
+    ]
+  },
+  {
+    "version": "1.0.4",
+    "title": "Gestione Pausa e Ripresa partite e interfaccia Air Hockey",
+    "items": [
+      "Sostituito il pulsante di chiusura anticipata con il pulsante Pausa per sospendere le sessioni senza inviare punteggi parziali in classifica",
+      "Introdotta la finestra di ripresa per scegliere se continuare una partita salvata o avviarne una nuova previa conferma",
+      "Aggiornata la chiusura tramite icona X per salvare automaticamente il punteggio della sessione",
+      "Rinnovata l'interfaccia di selezione della modalità in Air Hockey Neon"
+    ]
+  },
+  {
+    "version": "1.0.3",
+    "title": "Allineamento schermata serie giornaliera e nuovo blocco in Block Blast",
+    "items": [
+      "Uniformato lo stile tipografico della schermata di riattivazione della serie a quello della schermata di azzeramento, eliminando l'artefatto rettangolare attorno al contatore",
+      "Sostituita l'emoji statica con un'animazione vettoriale delle mani che applaudono sull'avatar",
+      "Aggiunta la forma a T verticale in Block Blast"
+    ]
+  },
+  {
+    "version": "1.0.2",
+    "title": "Alta risoluzione, Riflessi F1, notifiche push e serie giornaliera",
+    "items": [
+      "Aumentata la risoluzione di rendering (HiDPI) di tutti i mini-giochi per una resa nitida anche su monitor ad alta definizione",
+      "Riflessi F1: in classifica vengono ora mostrati sia il miglior tempo singolo sia la miglior media su serie da cinque; nei duelli vince il miglior tempo singolo",
+      "Rinnovata l'animazione di riattivazione della serie giornaliera con applauso dell'avatar, audio rilassante e attivazione toccando qualsiasi punto dello schermo",
+      "Aggiornato l'avviso di manutenzione di Rigori Pro in giallo con etichetta MAINTENANCE",
+      "Migliorata la sincronizzazione automatica delle sottoscrizioni push per gli utenti con notifiche attive"
+    ]
+  },
+  {
+    "version": "1.0.1",
+    "title": "Rifinitura schermata di azzeramento serie",
+    "items": [
+      "Aggiornata la grafica della fiamma introduttiva nella schermata di perdita della serie con silhouette scura e punto interrogativo bianco in primo piano"
+    ]
+  },
+  {
+    "version": "1.0",
+    "title": "Rilascio Meowl 1.0 e Cronologia Aggiornamenti",
+    "items": [
+      "Aggiunta la sezione Changelog accessibile dalle Impostazioni per consultare lo storico delle novità"
+    ]
+  },
+  {
+    "version": "0.9.9",
+    "title": "Rinnovamento interfaccia Streak e layout desktop",
+    "items": [
+      "Riprogettate le schermate relative alla serie giornaliera e alle sue informazioni con uno stile più essenziale e leggibile",
+      "Ottimizzato l'utilizzo dello spazio su schermi desktop per le sezioni Classifica e Amici"
+    ]
+  },
+  {
+    "version": "0.9.8",
+    "title": "Esperienza interattiva di azzeramento serie",
+    "items": [
+      "Introdotta una schermata introduttiva interattiva al termine di una serie giornaliera, prima della riproduzione dell'animazione"
+    ]
+  },
+  {
+    "version": "0.9.7",
+    "title": "Correzioni di impaginazione su desktop",
+    "items": [
+      "Risolto un problema di ridimensionamento orizzontale nella vista gestionale su schermi ampi",
+      "Migliorata la pulizia visiva rimuovendo la barra di scorrimento laterale"
+    ]
+  },
+  {
+    "version": "0.9.6",
+    "title": "Miglioramenti a Tennis Smash, Salva-Streak e Block Blast",
+    "items": [
+      "Tennis Smash: potenziati il servizio massimo e lo smash a rete con effetto di stordimento sull'avversario e rinnovata la selezione della modalità",
+      "Aggiunte le informazioni riguardo ai Salva-Streak tramite pannello informativo integrato",
+      "Block Blast: resi più evidenti gli indicatori di completamento e le animazioni delle combinazioni, mantenendo elevate prestazioni su mobile"
+    ]
+  },
+  {
+    "version": "0.9.5",
+    "title": "Dettagli della serie giornaliera e nuova regola di decadenza",
+    "items": [
+      "Reso interattivo l'indicatore della serie nell'intestazione con riepilogo settimanale, conto alla rovescia per il ripristino giornaliero e stato dei Salva-Streak",
+      "Introdotto l'azzeramento automatico della serie dopo due giorni consecutivi di inattività con animazione dedicata"
+    ]
+  },
+  {
+    "version": "0.9.4",
+    "title": "Schermata di aggiornamento applicazione",
+    "items": [
+      "Riprogettato l'avviso di disponibilità di una nuova versione con una vista a schermo intero più chiara e immediata"
+    ]
+  },
+  {
+    "version": "0.9.3",
+    "title": "Bilanciamento servizi in Tennis Smash",
+    "items": [
+      "Regolata l'alternanza del turno di battuta in Tennis Smash tra giocatore e avversario punto per punto"
+    ]
+  },
+  {
+    "version": "0.9.2",
+    "title": "Sincronizzazione in tempo reale e controllo versioni",
+    "items": [
+      "Estesa la sincronizzazione in tempo reale alle sfide uno contro uno e aggiornato il controllo periodico di chat e richieste",
+      "Introdotta la verifica automatica della versione per segnalare tempestivamente la disponibilità di nuovi aggiornamenti"
+    ]
+  },
+  {
+    "version": "0.9.1",
+    "title": "Gestione nuovi profili ed effetti audio",
+    "items": [
+      "Limitato l'avviso sui nuovi avatar ai soli profili già registrati prima della comunicazione",
+      "Impostata la serie giornaliera dei nuovi account a zero fino al completamento della prima partita",
+      "Aggiornati gli effetti sonori dedicati ai potenziamenti di pulizia schermo e scudo"
+    ]
+  },
+  {
+    "version": "0.9.0",
+    "title": "Ottimizzazione delle prestazioni di Block Blast su mobile",
+    "items": [
+      "Migliorata in modo significativo la fluidità di Block Blast sui dispositivi mobili intervenendo sul rendering della griglia, sul trascinamento e sull'algoritmo di generazione dei pezzi"
+    ]
+  },
+  {
+    "version": "0.8.8",
+    "title": "Rinnovamento di Tennis Smash e icone potenziamenti",
+    "items": [
+      "Aggiornata la grafica di Tennis Smash con ambientazione da stadio, personaggi rinnovati, indicatore di smash, barra del servizio e fisica del topspin",
+      "Uniformate le icone grafiche dei potenziamenti in tutti i mini-giochi"
+    ]
+  },
+  {
+    "version": "0.8.6",
+    "title": "Menzioni, notifiche interne e moderazione chat",
+    "items": [
+      "Introdotto il supporto alle menzioni nella chat globale con indicatori numerici di notifica per messaggi e duelli",
+      "Aggiunto un intervallo minimo tra l'invio dei messaggi e introdotti strumenti di moderazione"
+    ]
+  },
+  {
+    "version": "0.8.4",
+    "title": "Aggiornamenti a Pong e Tiro con l'Arco",
+    "items": [
+      "Pong: resa persistente l'opzione di velocità raddoppiata tra le partite e le sessioni",
+      "Tiro con l'Arco: riposizionato l'arco verticalmente, migliorata l'interfaccia e regolato l'offset del mirino per l'uso su mobile"
+    ]
+  },
+  {
+    "version": "0.8.2",
+    "title": "Correzione sincronizzazione punteggi",
+    "items": [
+      "Risolto un problema di coerenza tra la cache locale e il database remoto dopo la modifica o l'eliminazione dei punteggi"
+    ]
+  },
+  {
+    "version": "0.8.0",
+    "title": "Ampliamento contenuti di Block Blast",
+    "items": [
+      "Aggiunte nuove forme e rotazioni dei blocchi e garantita la risolvibilità delle combinazioni proposte",
+      "Introdotti riscontri visivi per le mosse più efficaci, animazioni di pulizia e nuovi effetti sonori"
+    ]
+  },
+  {
+    "version": "0.7.8",
+    "title": "Nuovo potenziamento e bilanciamento in Pong",
+    "items": [
+      "Aggiunto un potenziamento che estende la linea di mira fino al primo impatto",
+      "Impedita la comparsa duplicata dello stesso potenziamento finché l'effetto precedente è attivo"
+    ]
+  },
+  {
+    "version": "0.7.6",
+    "title": "Gestione recupero accessi",
+    "items": [
+      "Introdotta la possibilità per gli amministratori di reimpostare la password degli utenti registrati"
+    ]
+  },
+  {
+    "version": "0.7.4",
+    "title": "Notifiche push per la serie giornaliera",
+    "items": [
+      "Attivati i promemoria push automatici giornalieri per mantenere attiva la serie",
+      "Aggiunta la richiesta di autorizzazione al primo accesso, il supporto alle comunicazioni personalizzate e le indicazioni per la compatibilità browser"
+    ]
+  },
+  {
+    "version": "0.7.0",
+    "title": "Miglioramenti a Chat, Caccia Wild e nuovo titolo Boxing Reflex",
+    "items": [
+      "Impostata l'apertura automatica della chat globale sul messaggio più recente",
+      "Caccia Wild: resa attivabile/disattivabile la trattenuta del respiro su mobile, perfezionate le aree di collisione e aggiornata la grafica",
+      "Introdotto il nuovo mini-gioco Boxing Reflex basato su schivate tramite scorrimento"
+    ]
+  },
+  {
+    "version": "0.6.5",
+    "title": "Modalità a schermo intero e aggiornamento terminologia",
+    "items": [
+      "Rinominata la sezione comunitaria in Amici e introdotto il promemoria per i nuovi avatar disponibili",
+      "Estesa la visualizzazione a schermo intero per tutti i mini-giochi con sospensione delle animazioni esterne durante la partita e pulsante di chiusura anticipata",
+      "Aggiunte animazioni dedicate al completamento totale dello schermo in Block Blast e Pong"
+    ]
+  },
+  {
+    "version": "0.6.0",
+    "title": "Nuovo mini-gioco Pong e correzione dizionario",
+    "items": [
+      "Aggiunto il mini-gioco Pong e ottimizzata la gestione degli impatti per una maggiore fluidità",
+      "Ampliato il dizionario italiano di Parola del Giorno e migliorata la navigazione orizzontale della classifica",
+      "Risolto un problema di visualizzazione momentanea durante la fase di accesso"
+    ]
+  },
+  {
+    "version": "0.5.5",
+    "title": "Rafforzamento sicurezza e nuova categoria Simulation",
+    "items": [
+      "Riorganizzata l'erogazione delle funzioni gestionali lato server e pulita la struttura della pagina principale",
+      "Disabilitato il menu contestuale durante il gioco e aggiunte animazioni leggere alle schede dei giochi",
+      "Introdotta la categoria Simulation contenente Meteor Dodge e Caccia Wild"
+    ]
+  },
+  {
+    "version": "0.5.0",
+    "title": "Aggiornamenti Meteor Dodge e stato mini-giochi",
+    "items": [
+      "Aggiunta una variante ad alta intensità casuale in Meteor Dodge con scheda evidenziata nella schermata principale",
+      "Segnalata temporaneamente la sospensione di Rigori Pro e introdotti titoli personalizzati nella classifica"
+    ]
+  },
+  {
+    "version": "0.4.5",
+    "title": "Integrità account, Negozio Titoli e livelli di difficoltà",
+    "items": [
+      "Introdotta la verifica di unicità del nome utente in fase di registrazione e gli strumenti di rimozione account",
+      "Aggiunta l'anteprima del Negozio di Titoli nelle Impostazioni e perfezionata la resa grafica del tema stagionale",
+      "Introdotte due difficoltà selezionabili e il tempo di ricarica dello smash in Tennis Smash"
+    ]
+  },
+  {
+    "version": "0.4.0",
+    "title": "Espansione mini-giochi sportivi e di simulazione",
+    "items": [
+      "Aggiunti i nuovi titoli Caccia Wild, Tennis Smash, Tiro con l'Arco e Tiro al Piattello",
+      "Implementati potenziamenti temporanei, condizioni atmosferiche dinamiche e meccaniche avanzate di tiro"
+    ]
+  },
+  {
+    "version": "0.3.5",
+    "title": "Bilanciamento dei titoli sportivi e notifiche punteggio",
+    "items": [
+      "Ribilanciati tempi di risposta, attriti e potenziamenti in Palleggi Calcio, Mini-Golf Neon e Basket Flick",
+      "Introdotti riscontri visivi dedicati al raggiungimento dei traguardi di punteggio e ai nuovi record personali"
+    ]
+  },
+  {
+    "version": "0.3.0",
+    "title": "Nuovo mini-gioco Meteor Dodge e correzioni di interfaccia",
+    "items": [
+      "Aggiunto Meteor Dodge con ostacoli differenziati, potenziamenti di pulizia e scudo e premi bonus",
+      "Risolto un problema di apertura del menu a tendina per la gestione della whitelist"
+    ]
+  },
+  {
+    "version": "0.2.5",
+    "title": "Introduzione della raccolta giochi sportivi",
+    "items": [
+      "Aggiunti Basket Flick, Rigori Pro, Mini-Golf Neon, Air Hockey, Palleggi Calcio e Bowling Flick",
+      "Implementati livelli di difficoltà, sistemi di combinazione punteggio e misure correttive sulla fisica di gioco"
+    ]
+  },
+  {
+    "version": "0.2.0",
+    "title": "Serie giornaliera, Duelli 1v1 e nuovi personaggi",
+    "items": [
+      "Introdotta l'esperienza a schermo intero dedicata alla serie giornaliera con riepilogo settimanale ed effetti audio",
+      "Aggiunta la sezione Duelli uno contro uno asincroni con gestione richieste e registro dei risultati",
+      "Ampliato il catalogo dei personaggi con frasi personalizzate"
+    ]
+  },
+  {
+    "version": "0.1.0",
+    "title": "Prima versione di Meowl",
+    "items": [
+      "Rilasciata la raccolta iniziale di mini-giochi (Block Blast, Flappy Avatar, 2048 Glass, Riflessi F1, Stack Tower, Parola del Giorno, Simon Glow)",
+      "Attivate chat globale, classifiche, lista amici, accesso tramite whitelist e tema stagionale"
+    ]
+  }
+]

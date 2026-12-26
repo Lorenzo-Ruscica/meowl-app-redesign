@@ -1,0 +1,39 @@
+/* Arcade controls and contact feedback */
+.ht-controls { display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px; }
+.ht-controls .ht-action { justify-content:center;min-height:44px;font-size:.81rem; }
+.ht-action[data-state="active"] { border-color:#38bdf8;background:#164e63;color:#e0f2fe; }
+.ht-action[data-state="cooldown"] { color:#fda4af;border-color:#be123c; }
+.ht-controls .ht-fire { background:linear-gradient(135deg,#164e63,#065f46);border-color:#5eead4;color:#ecfeff; }
+.gb-panel { padding:0;appearance:none;min-width:0; }
+.gb-panel:disabled { opacity:1;cursor:default; }
+.gb-panel.active { cursor:pointer;touch-action:manipulation;transition:filter .15s,transform .15s; }
+.gb-panel.active:active { transform:scale(.94);filter:brightness(1.35); }
+.gb-panel.active:focus-visible { outline:2px solid #fff;outline-offset:2px; }
+@media (pointer:coarse) { .gb-controls { display:none!important; } }
+.bb-cell.just-placed { animation:bbPlacePop .24s cubic-bezier(.16,1,.3,1); }
+@keyframes bbPlacePop { 0%{transform:translateY(-4px) scale(.91);filter:brightness(1.75)} 56%{transform:scale(1.04);filter:brightness(1.12)} 100%{transform:none;filter:none} }
+.bb-cell.clearing { animation:bbPopClear .32s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--clear-delay,0ms); }
+@keyframes bbPopClear { 0%{transform:none;opacity:1} 30%{transform:scale(1.05);filter:brightness(2);border-color:#fff} 100%{transform:translateY(-5px) scale(.6);opacity:0;filter:brightness(1.65)} }
+.bb-shard { border-radius:50%;width:5px;height:5px;box-shadow:0 0 6px var(--sh-c,#fde047); }
+.bb-board.bb-combo-flash { box-shadow:0 0 0 1px #fde68a88,0 0 20px #fbbf243f; }
+
+
+
+/* Crystal Crossing — larger touch area, atmospheric edge lighting and glass life crystals. */
+#game-stage .gb-world{height:clamp(390px,63dvh,640px);width:min(100%,530px);margin-inline:auto;padding:17px 16px;box-shadow:inset 0 0 45px #4ccdc71c,0 12px 30px #0004}
+.gb-bridge{width:min(94%,365px);gap:5px}
+.gb-row{height:clamp(24px,calc(5.1dvh - var(--row)*1.5px),48px);min-height:17px;flex-shrink:1}
+.gb-panel{border-radius:8px;box-shadow:inset 0 1px 2px #e2fffd43,0 4px 0 #071c2b88}
+.gb-panel.active{box-shadow:inset 0 1px 2px #fff7,0 0 14px #77f8e93b,0 4px 0 #082b38}
+#gb-health{display:flex;gap:8px;align-items:center}
+.gb-life{width:26px;height:29px;display:grid;place-items:center;filter:drop-shadow(0 0 5px #6cfbea80);transition:opacity .2s,filter .2s}
+.gb-life svg{width:100%;height:100%;stroke:#dbfffa;stroke-width:1.15;fill:#6fe6d95e;stroke-linejoin:round}
+.gb-life svg path+path{fill:#e2fff82e;stroke:#e6fffabb;stroke-width:.7}
+.gb-life.spent{opacity:.24;filter:none}
+.game-card-is-new{isolation:isolate}
+#ar-wind{display:flex;align-items:center;gap:4px}#ar-wind svg{width:14px;height:14px;color:#7dd3fc}
+.jg-powers{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border:1px solid #65c9b339;background:linear-gradient(125deg,#17413485,#14283c);border-radius:11px;color:#b8f8e6;font-weight:800;font-size:.74rem;gap:8px}
+#jg-score{color:#86efac;font-family:'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;font-weight:900}
+
+#game-stage .gb-world{flex-shrink:1;min-height:290px;max-height:calc(100dvh - 200px)}
+

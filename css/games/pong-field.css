@@ -1,0 +1,14 @@
+#game-stage .pg-controls{flex-wrap:nowrap;flex-shrink:0;margin-top:6px;gap:6px}
+#game-stage .pg-controls .pg-action{font:600 .88rem "Space Grotesk",sans-serif;min-height:44px;min-width:0;white-space:nowrap;gap:5px;padding:7px 5px}
+#game-stage .pg-controls kbd{font-family:"Space Grotesk",sans-serif;font-weight:600}
+/* This wrapper is always the exact aspect of the canvas, including on landscape screens. */
+#game-stage .pg-canvas-wrap{container-type:size;min-height:0;position:relative}
+#game-stage .pg-field{position:relative;flex:none;width:min(100%,540px);width:min(100cqw,calc(100cqh * 0.8095238),540px);aspect-ratio:340/420;max-width:100%;max-height:100%}
+#game-stage .pg-field .gm-canvas{display:block;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important}
+.pg-field-hud{position:absolute;top:5px;left:6px;right:6px;display:flex;align-items:center;justify-content:space-between;gap:5px;pointer-events:none;z-index:3;height:22px}
+.pg-field-hud .pg-status{display:flex;align-items:center;flex-wrap:nowrap;gap:3px;margin:0;min-width:0}
+.pg-field-hud .pg-status-chip{display:inline-flex;align-items:center;gap:3px;padding:3px 4px;min-width:0;white-space:nowrap;height:21px;border-radius:6px;background:#0d1629d9}
+.pg-field-hud .pg-status-chip svg{width:12px;height:12px}
+.pg-field-hud .pg-status-chip b{font:700 .66rem "Space Grotesk",sans-serif}
+.pg-field-hud #pg-score-mult{flex-shrink:0;color:#cbf8ec;background:#0d222bd9;border:1px solid #75dcc349;border-radius:7px;padding:3px 6px;font:700 .73rem "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pg-field .pg-ghost-notice{top:12%;max-width:95%}
